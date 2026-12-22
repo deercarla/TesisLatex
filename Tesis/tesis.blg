@@ -1,55 +1,50 @@
-This is BibTeX, Version 0.99d
+This is BibTeX, Version 0.99d (TeX Live 2025)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: tesis.aux
-Reallocating 'name_of_file' (item size: 1) to 6 items.
 The style file: unsrt.bst
-Reallocating 'name_of_file' (item size: 1) to 6 items.
 Database file #1: tesis.bib
-Warning--entry type for "primeros-datos" isn't style-file defined
---line 259 of file tesis.bib
 Warning--entry type for "codeBert-repo" isn't style-file defined
---line 277 of file tesis.bib
+--line 141 of file tesis.bib
 Warning--empty booktitle in tokens
-Warning--empty booktitle in li2020improving
-You've used 34 entries,
+You've used 32 entries,
             1791 wiz_defined-function locations,
-            637 strings with 9974 characters,
-and the built_in function-call counts, 7363 in all, are:
-= -- 638
-> -- 354
+            631 strings with 9610 characters,
+and the built_in function-call counts, 7010 in all, are:
+= -- 618
+> -- 329
 < -- 8
-+ -- 133
-- -- 99
-* -- 362
-:= -- 1125
-add.period$ -- 110
-call.type$ -- 34
++ -- 123
+- -- 91
+* -- 346
+:= -- 1064
+add.period$ -- 104
+call.type$ -- 32
 change.case$ -- 32
 chr.to.int$ -- 0
-cite$ -- 36
-duplicate$ -- 359
-empty$ -- 743
-format.name$ -- 99
-if$ -- 1733
+cite$ -- 33
+duplicate$ -- 343
+empty$ -- 702
+format.name$ -- 91
+if$ -- 1656
 int.to.chr$ -- 0
-int.to.str$ -- 34
-missing$ -- 20
-newline$ -- 175
-num.names$ -- 35
-pop$ -- 163
+int.to.str$ -- 32
+missing$ -- 19
+newline$ -- 165
+num.names$ -- 33
+pop$ -- 151
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 221
+skip$ -- 214
 stack$ -- 0
 substring$ -- 258
-swap$ -- 123
+swap$ -- 121
 text.length$ -- 8
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
-warning$ -- 2
-while$ -- 53
-width$ -- 36
-write$ -- 369
-(There were 4 warnings)
+warning$ -- 1
+while$ -- 51
+width$ -- 34
+write$ -- 350
+(There were 2 warnings)

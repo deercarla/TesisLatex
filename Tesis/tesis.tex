@@ -23,6 +23,7 @@
 \usepackage{setspace}
 \onehalfspacing  % 1.5 line spacing
 \setlength{\parskip}{1em}
+\raggedbottom % Avoids stretched gaps around figures
 \usepackage{hyperref} % Clickable citations
 \hypersetup{
     colorlinks=true,
@@ -76,7 +77,16 @@
 \input{agradecimientos.tex} % OPTIONAL: comment out if not wanted
 
 \cleardoublepage
-\input{dedicatoria.tex}  % OPTIONAL: comment out if not wanted
+\chapter*{Note on the translation}
+\noindent Exercise names and the labels inside the figures are kept in Spanish, as in the original thesis. The most frequent labels are:
+\begin{itemize}
+    \item \emph{Ejercicio}: exercise
+    \item \emph{Entregó / No entregó}: submitted / did not submit
+    \item \emph{Código único / repetido}: unique / repeated code
+    \item \emph{Número de clusters en común}: number of clusters in common
+    \item \emph{Clusters luego de n entregas}: clusters after n submissions
+    \item \emph{Cantidad}: number
+\end{itemize}
 
 \cleardoublepage
 \tableofcontents
@@ -93,7 +103,7 @@ Programming, directly and indirectly, is part of everyday life, and its influenc
 
 This was reflected by the Federal Education Council (\emph{Consejo Federal de Educación}) when it determined that the necessary actions be carried out to incorporate the teaching of programming into compulsory schooling \emph{in order to strengthen the economic and social development of our country}~\cite{resolucionProgramar}.
 
-In particular, as can be seen in Figure \ref{grafico-dov}, within the Faculty of Exact and Natural Sciences (FCEN) of the University of Buenos Aires (UBA), the number of students enrolling in programming-related degrees, such as the Data Science degree, is constantly growing.
+In particular, as can be seen in Figure \ref{grafico-dov}, within the Faculty of Exact and Natural Sciences (FCEN) of the University of Buenos Aires (UBA), the number of students enrolling in programming-related degrees, such as the Data Science degree, has grown markedly since 2020.
 
 \begin{figure}[H]
     \centering
@@ -102,7 +112,7 @@ In particular, as can be seen in Figure \ref{grafico-dov}, within the Faculty of
     \label{grafico-dov}
 \end{figure}
 
-In 2021, the first enrollment cohort of the Data Science degree, around 300 people signed up to begin their studies. In 2023, more than 450 people enrolled in the degree, all of whom would be expected to take Introduction to Programming in their first year~\cite{primeros-datos}. This increase in the student body gives rise to the need to grade the code produced by students quickly and efficiently.
+In 2021, the first enrollment cohort of the Data Science degree, around 200 students enrolled. By 2023, this had risen to around 350~\cite{DOV}, all of whom would be expected to take Introduction to Programming in their first year. This increase in the student body gives rise to the need to grade the code produced by students quickly and efficiently.
 
 An exploratory analysis carried out by students of the faculty, based on FCEN-UBA censuses, teaching surveys and the enrollment system, found indications that dropout is related to student performance in these first courses~\cite{analisis-exploratorio}. We therefore consider the early detection of groups that are more prone to dropping out of these courses to be important.
 
@@ -198,10 +208,10 @@ For the code itself, the \emph{Abstract Syntax Tree (AST)} was extracted. An abs
 
 As mentioned above, the \emph{CodeBERT} model was used to go from code to \emph{embeddings}. From the \emph{transformers} library \cite{roberta_model}, it is possible to import both the \emph{tokenizer} and the model itself using the code shown in Listing \ref{lst:codebert_import}.
 
-\begin{lstlisting}[language=Python, label={lst:codebert_import}, caption={Importing CodeBERT}][H]
+\begin{lstlisting}[style=pythonstyle, label={lst:codebert_import}, caption={Importing CodeBERT}]
 from transformers import RobertaTokenizer, RobertaModel
-tokenizer = RobertaTokenizer.from_pretrained("microsoft/
-codebert-base")
+tokenizer = RobertaTokenizer.from_pretrained(
+    "microsoft/codebert-base")
 model = RobertaModel.from_pretrained("microsoft/codebert-base")
 \end{lstlisting}
 
@@ -235,6 +245,7 @@ Without normalization, measures that depend on vector length, such as the dot pr
 
 More generally, the geometry of \emph{embeddings} can affect how well they perform in similarity tasks. Mu et al. \cite{mu2018all} showed that simple postprocessing of word vectors, consisting of subtracting their common mean and removing a few dominant directions, improves results across several lexical and sentence-level tasks. We therefore stored both versions of the \emph{embeddings} in order to compare them.
 
+\newpage
 \subsubsection{Load} \textbf{ }
 
 To store the three datasets mentioned above, a NoSQL database, MongoDB, was chosen and created locally. There are several reasons for this:
@@ -292,7 +303,7 @@ After applying PCA, the explained variance shown in Figure \ref{varianzaPCA} was
 
 We know that \emph{CodeBERT} captures the semantic connection between natural language and programming language~\cite{codeBert}. A preliminary analysis investigated which factors could generate different \emph{embeddings} for semantically similar or identical code. The aim was to find characteristics in the code on which to focus in order to improve future predictions, if necessary.
 
-To this end, a code production by a randomly chosen student was taken from the first-unit exercise \emph{tiene\_a}, which should return $True$ if the input \emph{string} contains the letter \emph{a}. Small modifications were made to it, such as:
+To this end, a code production by a randomly chosen student was taken from the first exercise in the dataset, \emph{tiene\_a}, which should return $True$ if the input \emph{string} contains the letter \emph{a}. Small modifications were made to it, such as:
 \begin{enumerate}
     \item Changing the names of the variables.
     \item Replacing the $while$ with a $for$.
@@ -463,7 +474,7 @@ In other examples, such as those in Figure \ref{fig:figuras_juntas_dos}, where t
 
 
 
-It is worth noting that, with the exception of other exercises typically found in introductory courses such as these (\emph{sumar}, \emph{máximo} and \emph{mínimo}, among others), plots like those in the previous figures were predominant, providing little information.
+It is worth noting that, with the exception of other exercises typically found in introductory courses such as these (\emph{suma}, \emph{maximo} and \emph{minimo}, among others), plots like those in the previous figures were predominant, providing little information.
 
 It was therefore decided to focus on those exercises in which there might be better-defined groups. A subsequent analysis explored whether these groups in any way separated the students who had completed the course from those who had not. To this end, information on who had completed the course (\emph{id\_anon}) and who had not was added to the previous figures, as shown in Figure \ref{fig:figuras_juntas_tres}.
 
@@ -586,7 +597,7 @@ The code guarantees that all students in the resulting \emph{clique} share at le
 
 Second, the algorithm searches for the largest \emph{clique} in this graph. By definition, a \emph{clique} is a fully connected subgraph, which means that all nodes in the \emph{clique} are directly connected to one another. Since each connection in this graph represents sharing at least \emph{n} \emph{clusters}, all students in the resulting \emph{clique} necessarily share at least \emph{n} \emph{clusters} with all the other members of the \emph{clique}. Thus, the combination of the selective construction of the graph and the search for \emph{cliques} ensures the desired property.
 
-Regarding the execution of the above algorithm, based on the data used to generate Figure \ref{cluster}, we began iterating in search of the largest \emph{clique} for each \emph{n}, starting from the very optimistic number of more than twenty-three \emph{clusters} in common and descending. It should be noted that these runs were performed separately because of their long execution times (more than 14 hours for the preliminary runs with an Intel(R) Core(TM) i7-14700K   3.40 GHz and 64.0 GB of RAM), and that this number was chosen because it represents ``more than half of the course''. More specifically, it is the number of the last submission of the last unit before the first midterm (the \emph{medidas\_especies} exercise), by which point it would be desirable to have an idea of who will continue with the course.
+Regarding the execution of the above algorithm, based on the data used to generate Figure \ref{cluster}, we began iterating in search of the largest \emph{clique} for each \emph{n}, starting from the very optimistic number of more than twenty-three \emph{clusters} in common and descending. It should be noted that these runs were performed separately because of their long execution times (more than 14 hours for the preliminary runs with an Intel(R) Core(TM) i7-14700K   3.40 GHz and 64.0 GB of RAM), and that this number was chosen because it represents more than half of the 31 exercises. The last exercise before the first midterm is number 19 (\emph{medidas\_de\_especies}), by which point it would be desirable to have an idea of who will continue with the course.
 
 As expected, as \emph{n} decreases, the number of students in the \emph{clique} increases, since the condition for belonging to it becomes laxer. We noted, however, that as \emph{n} was reduced, the proportion of students in the \emph{clique} who \emph{had not completed the course} increased. This trend was observed until reaching 13 \emph{clusters} in common, the number from which the proportion began to decrease again.
 
@@ -663,7 +674,7 @@ The previous analysis showed that, in some exercises, there was identical code a
         \includegraphics[width=\linewidth]{imagenes/unique-2.png}
         \caption{Proportion of repeated code and unique code per exercise}
     \end{subfigure}
-    \caption{Repeated code across the 31 exercises, in chronological order. }
+    \caption{Repeated code across the 31 exercises, in alphabetical order.}
     \label{repetidos}
 \end{figure}
 
@@ -822,11 +833,11 @@ To better understand the nature of the groupings observed, a complementary analy
      \label{entregas}
 \end{figure}
 
-Contrasting this information with the clustering results (Figures \ref{fig: zeros} and \ref{fig: fill func}) revealed a significant pattern: the apparent improvement in classification is more closely related to the participation rate than to the intrinsic characteristics of the solutions. For example, for the \emph{experimento\_figus} exercise, although \emph{cluster\_0} contains 74\% of students who completed the course, this percentage rises to 80\% when only those who submitted that exercise are considered.
+Contrasting this information with the clustering results (Figures \ref{fig: zeros} and \ref{fig: fill func}) revealed a significant pattern: the apparent improvement in classification is more closely related to the participation rate than to the intrinsic characteristics of the solutions. For example, for the \emph{experimento\_figus} exercise, although 74\% of the students in \emph{cluster\_0} completed the course, this percentage rises to 80\% when only those who submitted that exercise are considered.
 
 It is notable that in the early stages of the course the proportions between groups remain close to 50\%, suggesting that the classification is not very effective. This analysis leads us to conclude that the clustering algorithm is mainly capturing participation patterns (submissions made vs. not made) rather than distinctive characteristics between students who will and will not complete the course. This observation suggests that the mere presence or absence of submissions could be a simpler and more effective predictor than the analysis of the content of the solutions for this specific purpose.
 
-Additionally, Spearman's correlation coefficient was calculated to evaluate the correlation between both assignment models and the number of submissions per student, as illustrated in Figure \ref{spearman}. The results show a significant increase in the coefficient after submission number 15, coinciding with the first midterm, a phenomenon attributable to the fact that each student's vectors more accurately reflect the submissions made at those points.
+Additionally, Spearman's correlation coefficient was calculated to evaluate the correlation between both assignment models and the number of submissions per student, as illustrated in Figure \ref{spearman}. The results show a significant increase in the coefficient after submission number 15, during the last exercises before the first midterm (which followed submission number 19), a phenomenon attributable to the fact that each student's vectors more accurately reflect the submissions made at those points.
 
 \begin{figure}[H]
     \centering
