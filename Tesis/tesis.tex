@@ -4,31 +4,31 @@
 \usepackage{placeins}
 \usepackage{graphicx}
 \usepackage[utf8]{inputenc}
-\usepackage[spanish]{babel}
+\usepackage[english]{babel}
 \usepackage[left=3cm,right=3cm,bottom=3.5cm,top=3.5cm]{geometry}
 \usepackage{url}
-\setcounter{secnumdepth}{3} % Para la numeración de las subsubsecciones
+\setcounter{secnumdepth}{3} % Numbering of subsubsections
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \usepackage{graphicx}
 \usepackage{subcaption}
 \usepackage{listings}
 \usepackage{cite}
-\setcounter{tocdepth}{3} 
+\setcounter{tocdepth}{3}
 \usepackage{titlesec}
 \titlespacing*{\subsubsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
-\titleformat{\subsubsection}[runin]{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{} % Hace que el título sea inline
-\usepackage{graphicx}  
-\usepackage{float}     
+\titleformat{\subsubsection}[runin]{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{} % Makes the title inline
+\usepackage{graphicx}
+\usepackage{float}
 \usepackage{setspace}
-\onehalfspacing  % Interlineado de 1.5
+\onehalfspacing  % 1.5 line spacing
 \setlength{\parskip}{1em}
-\usepackage{hyperref} % Para las citas clickeables 
+\usepackage{hyperref} % Clickable citations
 \hypersetup{
-    colorlinks=true,    
-    linkcolor=blue,    
-    citecolor=blue,     
-    urlcolor=blue,      
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue,
     filecolor=blue
 }
 \usepackage{tocloft}
@@ -39,7 +39,7 @@
 \usepackage{listings}
 \usepackage{xcolor}
 
-% Configuración de estilo para Python
+% Style configuration for Python
 \lstdefinestyle{pythonstyle}{
     language=Python,
     basicstyle=\ttfamily\small,
@@ -53,30 +53,30 @@
 }
 \begin{document}
 
-%%%% CARATULA
+%%%% TITLE PAGE
 
 \def\autor{Carla de Erausquin}
-\def\tituloTesis{Caracterización de trayectorias educativas a partir de producciones de código}
-\def\runtitulo{Caracterización de trayectorias educativas a partir de producciones de código}
-\def\runtitulo{Characterization of educational trajectories based on Code Productions}
+\def\tituloTesis{Characterization of Educational Trajectories Based on Code Productions}
+\def\runtitulo{Characterization of Educational Trajectories Based on Code Productions}
 \def\director{Matías López y Rosenfeld}
 \def\codirector{Pablo Turjanski}
 \def\lugar{Buenos Aires, 2024}
 \input{caratula}
 
-%%%% ABSTRACTS, AGRADECIMIENTOS Y DEDICATORIA
+%%%% ABSTRACTS, ACKNOWLEDGMENTS AND DEDICATION
 \frontmatter
 \pagestyle{empty}
-\input{abs_esp.tex}
+% Original Spanish abstract, left out of the English version. Uncomment to include it.
+%\input{abs_esp.tex}
+%\cleardoublepage
+
+\input{abs_en.tex}
 
 \cleardoublepage
-\input{abs_en.tex} % OPCIONAL: comentar si no se quiere
+\input{agradecimientos.tex} % OPTIONAL: comment out if not wanted
 
 \cleardoublepage
-\input{agradecimientos.tex} % OPCIONAL: comentar si no se quiere
-
-\cleardoublepage
-\input{dedicatoria.tex}  % OPCIONAL: comentar si no se quiere
+\input{dedicatoria.tex}  % OPTIONAL: comment out if not wanted
 
 \cleardoublepage
 \tableofcontents
@@ -86,794 +86,794 @@
 
 
 
-\chapter{Introducción}
-\section{Motivación}
+\chapter{Introduction}
+\section{Motivation}
 
-La programación, de manera directa e indirecta, forma parte de la vida cotidiana, y cada día aumenta su influencia. Su estudio constituye un aspecto central para la innovación en los procesos de enseñanza y aprendizaje en contextos de educación formal e informal. Además de ser una herramienta clave para el futuro, también es de vital importancia para la construcción de ciudadanía en un mundo atravesado por la tecnología. 
+Programming, directly and indirectly, is part of everyday life, and its influence grows every day. Its study is a central aspect of innovation in teaching and learning processes in both formal and informal educational contexts. Besides being a key tool for the future, it is also vitally important for the construction of citizenship in a world permeated by technology.
 
-Esto fue reflejado por el Consejo Federal de Educación cuando definió que se lleven a cabo las acciones necesarias para que se incorpore la enseñanza de la programación en la escolaridad obligatoria \emph{con el fin de fortalecer el desarrollo económico y social de nuestro país}~\cite{resolucionProgramar}.
+This was reflected by the Federal Education Council (\emph{Consejo Federal de Educación}) when it determined that the necessary actions be carried out to incorporate the teaching of programming into compulsory schooling \emph{in order to strengthen the economic and social development of our country}~\cite{resolucionProgramar}.
 
-En particular, como se puede observar en la Figura \ref{grafico-dov}, dentro de la Facultad de Ciencias Exactas y Naturales (FCEN) de la Universidad de Buenos Aires (UBA), la cantidad de alumnos que se inscriben a carreras afines a la programación, como lo es la Carrera en Ciencias de Datos, está en constante crecimiento.
+In particular, as can be seen in Figure \ref{grafico-dov}, within the Faculty of Exact and Natural Sciences (FCEN) of the University of Buenos Aires (UBA), the number of students enrolling in programming-related degrees, such as the Data Science degree, is constantly growing.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{imagenes/inscriptos-por-carrera.jpg}
-    \caption{Cantidad de inscriptos por carrera en la FCEN - UBA ~\cite{DOV}}
+    \caption{Number of students enrolled per degree at FCEN - UBA ~\cite{DOV}}
     \label{grafico-dov}
 \end{figure}
 
-En 2021, primera cohorte de inscripciones a Ciencias de Datos, alrededor de 300 personas se anotaron para comenzar sus estudios. En 2023, se anotaron más de 450 personas a dicha carrera, a las cuales les correspondería cursar Introducción a la Programación en su primer año~\cite{primeros-datos}. Es entonces con este incremento en el alumnado que nace la necesidad de poder corregir la producción de código que generan los alumnos de manera rápida y eficiente. 
+In 2021, the first enrollment cohort of the Data Science degree, around 300 people signed up to begin their studies. In 2023, more than 450 people enrolled in the degree, all of whom would be expected to take Introduction to Programming in their first year~\cite{primeros-datos}. This increase in the student body gives rise to the need to grade the code produced by students quickly and efficiently.
 
-En un análisis exploratorio realizado por alumnos de la facultad basado en Censos de la FCEN-UBA, Encuestas Docentes y el Sistema de Inscripciones, se observó que hay indicios de que la deserción está relacionada con el rendimiento del alumno en estas primeras materias~\cite{analisis-exploratorio}. Por ello, consideramos importante la temprana detección de grupos más proclives a abandonar los cursos en cuestión. 
+An exploratory analysis carried out by students of the faculty, based on FCEN-UBA censuses, teaching surveys and the enrollment system, found indications that dropout is related to student performance in these first courses~\cite{analisis-exploratorio}. We therefore consider the early detection of groups that are more prone to dropping out of these courses to be important.
 
-\section{Modelos de lenguaje y el ambito estudiantil}
+\section{Language models and the student environment}
 
-En los últimos años se observaron muchos esfuerzos en desarrollar herramientas para la enseñanza de la programación que pudieran capturar las características individuales para potenciar el aprendizaje. Algunas de estas líneas han buscado usar la noción de similitud como cantidad de cambios a realizar en un código para proponer corregir errores en ejercicios de manera automática~\cite{gulwani2018automated}.
+In recent years, considerable effort has gone into developing tools for teaching programming that can capture individual characteristics in order to enhance learning. Some of these lines of work have sought to use the notion of similarity, understood as the number of changes to be made to a piece of code, to propose automatic corrections of errors in exercises~\cite{gulwani2018automated}.
 
-Gracias a los avances tecnológicos previamente mencionados, es posible trabajar con \emph{embeddings}, representaciones numéricas de datos (texto, imágenes u otros) en forma de vector dentro de un espacio matemático multidimensional, de manera \emph{más sencilla} y poder proyectar texto en un espacio multidimensional. Una aplicación fue capturar semejanzas entre entregas de estudiantes y, organizándolas en orden por similitud, facilitar la tarea de corrección~\cite{simgrade}. Además, este tipo de análisis sirve para identificar el conocimiento adquirido en temas específicos de un curso~\cite{brigante2020evaluation}, así como la evolución a lo largo del mismo~\cite{wu2018zeroshotlearningcode}. Esto abre la oportunidad para poder planificar intervenciones docentes en momentos tempranos que potencien el aprendizaje, que en cursos masivos antes resultaba imposible. 
+Thanks to the technological advances mentioned above, it is possible to work with \emph{embeddings}, numerical representations of data (text, images or others) in the form of vectors within a multidimensional mathematical space, in a \emph{simpler} way, and to project text into a multidimensional space. One application has been to capture similarities between student submissions and, by ordering them by similarity, to facilitate the task of grading~\cite{simgrade}. This type of analysis also serves to identify the knowledge acquired in specific topics of a course~\cite{brigante2020evaluation}, as well as its evolution throughout the course~\cite{wu2018zeroshotlearningcode}. This opens up the opportunity to plan early teaching interventions that enhance learning, which was previously impossible in large courses.
 
-En su investigación usando \emph{code2vec},  Brigante  evaluó si el código fuente en sí mismo, sin ejecutar el código o evaluar su salida, era suficiente para estimar la calidad de las respuestas de los estudiantes. Los resultados sugieren que, aunque no siempre se alcanzaron los resultados esperados, el análisis del código fuente ofrece algunos indicios útiles para evaluar la calidad del desarrollo del estudiante~\cite{brigante2020evaluation}.
-
-
-\section{CodeBert}
-
-Se trata de un modelo preentrenado diseñado para entender y generar tanto lenguaje natural (NL) como lenguajes de programación (PL). Se basa en una arquitectura \emph{Transformer}, similar a \emph{BERT} y \emph{RoBERTa}, y fue entrenado usando datos bimodales (pares NL-PL) y unimodales (código o texto sin parejas), en seis lenguajes de programación (Python, Java, JavaScript, PHP, Ruby y Go) usando datos de repositorios públicos en GitHub. Esto último es particularmente relevante siendo que los cursos mencionados en la (FCEN-UBA), son dictados en el lenguaje Python.
-
-\emph{CodeBERT} genera  \emph{embeddings} o representaciones vectoriales de fragmentos de código mediante su arquitectura basada en \emph{Transformers}. Al alimentar un fragmento de código como entrada, se convierte el código en una secuencia de \emph{tokens} que luego se procesa a través de capas de redes neuronales para producir una representación contextualizada para cada \emph{token}. Estas representaciones logran capturar tanto la sintaxis como la semántica del programa.
-
-El \emph{embedding} final para un fragmento completo puede obtenerse utilizando el vector asociado al \emph{token} especial [CLS], que representa el significado agregado de la secuencia. Estos \emph{embeddings} pueden emplearse para tareas como búsqueda de código, clasificación, o generación de documentación, ya que contienen información relevante tanto del contenido del código como de su contexto.
-
-\emph{CodeBERT} demostró un rendimiento sobresaliente en tareas de búsqueda de código y generación de documentación en comparación con modelos preentrenados solo en lenguaje natural o código~\cite{codeBert}. Esto, sumado al público y al fácil acceso del modelo~\cite{codeBert-repo} , hicieron que se optara por él para el análisis de este trabajo.
+In his research using \emph{code2vec}, Brigante evaluated whether the source code itself, without executing it or evaluating its output, was sufficient to estimate the quality of students' answers. The results suggest that, although the expected results were not always achieved, source code analysis offers some useful indications for assessing the quality of the student's work~\cite{brigante2020evaluation}.
 
 
-\section{Propuesta de la tesis}
+\section{CodeBERT}
 
-Utilizando el modelo \emph{CodeBERT}, proponemos caracterizar las trayectorias académicas de los estudiantes de un curso introductorio de programación, basándonos exclusivamente en sus producciones de código. Esto puede ser particularmente útil para los docentes, ya que podría permitir identificar a los grupos más vulnerables en la cursada y saber en cuáles concentrar los esfuerzos.
+CodeBERT is a pre-trained model designed to understand and generate both natural language (NL) and programming languages (PL). It is based on a \emph{Transformer} architecture, similar to \emph{BERT} and \emph{RoBERTa}, and was trained using bimodal data (NL-PL pairs) and unimodal data (unpaired code or text) in six programming languages (Python, Java, JavaScript, PHP, Ruby and Go), using data from public GitHub repositories. This is particularly relevant given that the courses mentioned at FCEN-UBA are taught in Python.
+
+\emph{CodeBERT} generates \emph{embeddings}, or vector representations, of code fragments through its \emph{Transformer}-based architecture. When a code fragment is fed as input, the code is converted into a sequence of \emph{tokens} that is then processed through neural network layers to produce a contextualized representation for each \emph{token}. These representations manage to capture both the syntax and the semantics of the program.
+
+The final \emph{embedding} for a complete fragment can be obtained using the vector associated with the special \emph{token} [CLS], which represents the aggregate meaning of the sequence. These \emph{embeddings} can be used for tasks such as code search, classification or documentation generation, since they contain relevant information about both the content of the code and its context.
+
+\emph{CodeBERT} demonstrated outstanding performance in code search and documentation generation tasks compared with models pre-trained only on natural language or code~\cite{codeBert}. This, together with the model being public and easily accessible~\cite{codeBert-repo}, led to its selection for the analysis in this work.
+
+
+\section{Thesis proposal}
+
+Using the \emph{CodeBERT} model, we propose to characterize the academic trajectories of students in an introductory programming course, based exclusively on their code productions. This can be particularly useful for teachers, as it could make it possible to identify the most vulnerable groups in the course and to know where to concentrate their efforts.
 
 %% ...
-\chapter{Materiales y métodos}
-\section{Fuentes de datos}
+\chapter{Materials and methods}
+\section{Data sources}
 
 
 
-La deserción universitaria en Argentina en los primeros años es un fenómeno que afecta a aproximadamente el 38,1\% de los ingresantes, quienes se desvinculan de la universidad al año siguiente, según datos de 2019 de la Secretaría de Políticas Universitarias (SPU) \cite{permanencia}. Es por ello que consideramos relevante el estudio de materias introductorias de universidades nacionales.
+University dropout in the first years of study in Argentina is a phenomenon that affects approximately 38.1\% of incoming students, who leave the university the following year, according to 2019 data from the Secretariat of University Policies (SPU) \cite{permanencia}. For this reason, we consider the study of introductory courses at national universities to be relevant.
 
-Los datos empleados para este análisis son el resultado de entregas de alumnos de la materia Programación en Python de la Universidad Nacional de San Martín (UNSAM), dictada de manera virtual en contexto de pandemia.  La materia contó con más de 1,200 preinscriptos, incluyendo  un  40\%  de  personas  que  residen  fuera  del  Área  Metropolitana de Buenos Aires (AMBA).
+The data used for this analysis are the result of submissions by students of the Programming in Python course at the National University of San Martín (UNSAM), taught online in the context of the pandemic. The course had more than 1,200 pre-enrolled students, including 40\% who lived outside the Buenos Aires Metropolitan Area (AMBA).
 
-Esta materia se dictó con el objeto de \emph{enseñar los fundamentos del lenguaje Python orientado al manejo de datos, a la escritura de \emph{scripts} y a una organización adecuada de los programas; enseñar  algunos  rudimentos  de  la  teoría  de  algoritmos,  incluyendo  conceptos  básicos  de  la teoría de la complejidad y algunas estructuras de datos no triviales; e introducir la programación orientada a objetos}~\cite{unsam2020}.
+The course was taught with the aim of \emph{teaching the fundamentals of the Python language oriented towards data handling, the writing of \emph{scripts} and an adequate organization of programs; teaching some rudiments of the theory of algorithms, including basic concepts of complexity theory and some non-trivial data structures; and introducing object-oriented programming}~\cite{unsam2020}.
 
-Con un total de 12 unidades y una duración de 3 meses, se realizó una evaluación permanente con entregas semanales de entre cuatro y seis ejercicios obligatorios por semana; llegando en total a  56  ejercicios  seleccionados  a  lo  largo  de  todo  el  curso.  Además  de  evaluar  estas  entregas semanales, se tomaron dos exámenes parciales de forma virtual y sincrónica con modalidad de opción múltiple lo que permitió una corrección automatizada. Si bien contamos con los datos sobre los resultados de la evaluación de este curso, no fueron considerados ya que se realizó foco en predecir quienes sencillamente lo habían finalizado. Esto es, rendido las dos evaluaciones necesarias para aprobar el curso independientemente de su resultado. Para aprobar la materia resultó necesario haber realizado adecuadamente el 70\% de los  ejercicios  obligatorios  y  haber  aprobado  ambos  exámenes  parciales~\cite{unsam2020}.
+With a total of 12 units and a duration of 3 months, continuous assessment was carried out with weekly submissions of between four and six compulsory exercises per week, reaching a total of 56 selected exercises throughout the course. In addition to the assessment of these weekly submissions, two midterm exams were held online and synchronously in multiple-choice format, which allowed automated grading. Although we have the data on the assessment results of this course, they were not considered, since the focus was on predicting who had simply completed it. That is, who had sat the two exams required to pass the course, regardless of their result. To pass the course, it was necessary to have adequately completed 70\% of the compulsory exercises and to have passed both midterm exams~\cite{unsam2020}.
 
-El enfoque pedagógico de este curso, tanto en sus contenidos como en su metodología de enseñanza, tiene estrecha similitud con las materias introductorias que se dictan en nuestra facultad, particularmente con la cátedra de Introducción a la Programación. Esto nos permite inferir que los resultados de este análisis podrían ser extrapolables al contexto más amplio de la UBA.
+The pedagogical approach of this course, in both its content and its teaching methodology, is closely similar to that of the introductory courses taught at our faculty, particularly Introduction to Programming. This suggests that the results of this analysis could be relevant to the broader context of UBA, although this would need to be verified with data from its own courses.
 
 
-\subsection{Proceso ETL de los datos}
+\subsection{Data ETL process}
 
-Para desarrollar nuestra propia fuente de datos a partir de otras fuente, se utilizó el proceso ETL (Extract/Estracción, Transform/Transformación y/and Load/Carga) (ETL). A continuación se detalla cada una de estas tres etapas.
+To develop our own data source from other sources, the ETL (Extract, Transform and Load) process was used. Each of these three stages is detailed below.
 
-\subsubsection{Extracción}\textbf{ }
+\subsubsection{Extraction}\textbf{ }
 
-Los ejercicios fueron entregados a través de \emph{google-forms}. Las ejercitaciones de interés se descargaron de un \emph{google-drive} de uno de los docentes de la materia. De las 12 unidades que constituyeron al curso, para este análisis se tuvieron en cuenta únicamente las unidades 2, 3, 4 y 5 siendo la primera demasido introductoria como se observa en la figura \ref{contenidos}. Al finalizar la unidad 4 fue la presentación del primer examen. Siendo deseable la caracterización temprana de aquellos estudiantes que abandonarán el programa y con intenciones de que esto pueda replicarse en cursos futuros, se consideró estudiar únicamente la primera mitad del curso. 
+The exercises were submitted through \emph{Google Forms}. The exercises of interest were downloaded from the \emph{Google Drive} of one of the course teachers. Of the 12 units that made up the course, only units 2, 3, 4 and 5 were taken into account for this analysis, the first being too introductory, as can be seen in Figure \ref{contenidos}. The first exam took place at the end of unit 4. Since an early characterization of the students who will abandon the program is desirable, and with the intention that this can be replicated in future courses, it was decided to study only the first half of the course.
 
-En la figura  \ref{contenidos} se pueden observar  los contenidos de la materia a analizar.
+Figure \ref{contenidos} shows the contents of the course to be analyzed.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{imagenes/modulos-curso.PNG}
-    \caption{Contenidos evaluados en las unidades extraídas que fueron utilizadas como fuente de datos para el caso de estudio ~\cite{unsam2020}}
+    \caption{Contents assessed in the extracted units that were used as the data source for the case study ~\cite{unsam2020}}
     \label{contenidos}
 \end{figure}
 
 
 
-\subsubsection{Transformación}\label{sec:normalizacion}  \textbf{ }
+\subsubsection{Transformation}\label{sec:normalizacion}  \textbf{ }
 
-A los códigos extraídos de los 31 ejercicios comprendidos por estas unidades para los más de 800 alumnos de los cuales los obtuvimos, se los anonimizó. Para ello asociamos cada entrega con un identificador creado por nosotros, \emph{id\_anon}.
+The code extracted from the 31 exercises covered by these units, for the more than 800 students from whom we obtained it, was anonymized. To do so, we associated each submission with an identifier created by us, \emph{id\_anon}.
 
-Se obtuvieron entonces en una primera instancia tres conjuntos de datos: 
+Three datasets were thus initially obtained:
 \begin{itemize}
-    \item \textbf{Anonimizador} que describe por entrada, para cada identificador, el identificador propio del ejercicio en cuestión, el nombre del archivo y la fecha y hora de entrega. Esto último es particularmente útil siendo que los alumnos podían realizar más de una entrega del mismo ejercicio.
-    \item \textbf{Código} archivos \emph{.py} con los ejercicios con el mismo nombre que en la tabla anterior. Los nombres eran identificadores unívocos de los ejercicios lo que permitía vincularlos con el Anonimizador.
-    \item \textbf{Resultados} de la cursada, con el identificador del estudiante, la nota de las entregas, los dos parciales y el trabajo práctico y un valor \emph{booleano} haciendo referencia a si este aprobó o no la cursada. Dentro de este conjunto se encuentran únicamente aquellos alumnos que finalizaron la materia.  
-\end{itemize} 
+    \item \textbf{Anonymizer}, which describes per entry, for each identifier, the identifier of the exercise in question, the file name, and the date and time of submission. The latter is particularly useful given that students could make more than one submission of the same exercise.
+    \item \textbf{Code}, \emph{.py} files containing the exercises, with the same name as in the previous table. The names were unique identifiers of the exercises, which made it possible to link them with the Anonymizer.
+    \item \textbf{Results} of the course, with the student's identifier, the grades for the submissions, the two midterms and the practical assignment, and a \emph{boolean} value indicating whether or not the student passed the course. This dataset contains only those students who completed the course.
+\end{itemize}
 
-Webster et al. definen \emph{token} como una unidad básica en el procesamiento del lenguaje natural (NLP) que no necesita ser descompuesta en etapas posteriores del procesamiento. Puede ser un elemento como una palabra, un modismo o una expresión fija, que se trata como un átomo indivisible para los propósitos de la computación. La tokenización implica identificar estas unidades básicas en el texto, que son esenciales para realizar análisis o generación de textos posteriores~\cite{tokens}.
+Webster et al. define a \emph{token} as a basic unit in natural language processing (NLP) that does not need to be decomposed in later stages of processing. It can be an element such as a word, an idiom or a fixed expression, which is treated as an indivisible atom for computational purposes. Tokenization involves identifying these basic units in the text, which are essential for performing subsequent text analysis or generation~\cite{tokens}.
 
-El modelo de interés, \emph{CodeBERT}, tiene un límite de 512 \emph{tokens} para la entrada. Esto significa que cualquier secuencia de código a procesar tiene que ser truncada o dividida para que no exceda esta cantidad. Es debido a esta limitación del modelo que se tomó la decisión de realizar una limpieza del código, eliminando así los comentarios del mismo. Además, por cada ejercicio a entregar se contaba con una función \emph{objetivo}, que fue la que se consideró para la extracción. Cabe destacar que de realizarse testeos automatizados, aquellos archivos que no contaran con dichas funciones \emph{objetivo} (o estuvieran mal nomencladas), habrían fallado. Esto se consideró como un criterio adicional para discriminar entre qué datos incorporaríamos al análisis subsiguiente y cuáles no. 
+The model of interest, \emph{CodeBERT}, has an input limit of 512 \emph{tokens}. This means that any code sequence to be processed has to be truncated or split so that it does not exceed this number. Owing to this limitation of the model, the decision was made to clean the code by removing its comments. In addition, each exercise to be submitted had a \emph{target} function, which was the one considered for extraction. It is worth noting that, had automated tests been run, files lacking these \emph{target} functions (or in which they were misnamed) would have failed. This was taken as an additional criterion for discriminating between which data we would and would not incorporate into the subsequent analysis.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{imagenes/ast.PNG}
-    \caption{Código entregado por un estudiante como resolución del ejercicio \emph{propagar} antes y después de su limpieza. A modo de ejemplo, utilizando \emph{nlkt.tokenize} la cantidad de \emph{tokens} del código de la izquierda es de 337 y el de la derecha, 38.}
+    \caption{Code submitted by a student as a solution to the \emph{propagar} exercise, before and after cleaning. As an example, using \emph{nltk.tokenize}, the number of \emph{tokens} in the code on the left is 337 and in the code on the right, 38.}
       \label{limpieza}
 \end{figure}
 
-Mencionan Glassman et al. en su trabajo \emph{OverCode: visualizing variation in student solutions to programming problems at scale} \cite{overcode} en relación a la limpieza de comentarios de código a analizar que ``...la variación en los comentarios es tan grande que agruparlos y resumirlos requerirá un diseño adicional significativo''. Este es otro motivo para eliminar el texto adicional de las producciones de alumnos para la limpieza realizada, como se observa en el ejemplo de la Figura \ref{limpieza}.
+Glassman et al. also strip comments before comparing student solutions in \emph{OverCode} \cite{overcode}. They observe that comments differ so widely between students that a tool able to group them would need considerable further design work, which they leave for the future. This is another reason for removing the additional text from the students' productions, as shown in the example in Figure \ref{limpieza}.
 
-Para el código en sí, se extrajo el  \emph{Abstract Syntax Trees (AST)}. Un árbol de sintaxis abstracta es una representación estructurada de un programa, que retiene la estructura esencial del árbol de análisis sintáctico pero elimina los nodos innecesarios. Mantiene la precedencia y el significado de las expresiones, simplificando la representación al omitir la mayoría de los nodos de los símbolos no terminales\cite{cooper2011engineering}. Esto permitió un rápido filtrado de las llamadas funciones \emph{objetivo} y la eliminación de los comentarios de manera mucho más eficiente que utilizando expresiones regulares. Para realizar el proceso mencionado anteriormente se utilizó la biblioteca \emph{ast} \cite{ast} en Python.
+For the code itself, the \emph{Abstract Syntax Tree (AST)} was extracted. An abstract syntax tree is a structured representation of a program that retains the essential structure of the parse tree but eliminates unnecessary nodes. It maintains the precedence and meaning of expressions, simplifying the representation by omitting most of the nodes for non-terminal symbols \cite{cooper2011engineering}. This allowed rapid filtering of the so-called \emph{target} functions and removal of comments far more efficiently than with regular expressions. The \emph{ast} library \cite{ast} in Python was used to carry out this process.
 
 
 
-\textbf{Código a embeddings}
+\textbf{From code to embeddings}
 
-Como se mencionó anteriormente, se usó el modelo \emph{CodeBERT} para pasar del código a los \emph{embeddings}. Desde la biblioteca \emph{transformers} \cite{roberta_model} es posible importar tanto el \emph{tokenizador} como el modelo en sí a partir del código mostrado en el Listado \ref{lst:codebert_import}.
+As mentioned above, the \emph{CodeBERT} model was used to go from code to \emph{embeddings}. From the \emph{transformers} library \cite{roberta_model}, it is possible to import both the \emph{tokenizer} and the model itself using the code shown in Listing \ref{lst:codebert_import}.
 
-\begin{lstlisting}[language=Python, label={lst:codebert_import}, caption={Importación de CodeBERT}][H]
+\begin{lstlisting}[language=Python, label={lst:codebert_import}, caption={Importing CodeBERT}][H]
 from transformers import RobertaTokenizer, RobertaModel
 tokenizer = RobertaTokenizer.from_pretrained("microsoft/
 codebert-base")
 model = RobertaModel.from_pretrained("microsoft/codebert-base")
 \end{lstlisting}
 
-Luego, para cada archivo \emph{.py}, una vez limpiado como se mencionó en secciones anteriores, bastó con realizar el procedimiento descrito en el Algoritmo \ref{alg:embedding_calc} para obtener sus \emph{embeddings} a partir de \emph{CodeBERT}.
+Then, for each \emph{.py} file, once cleaned as described in previous sections, it was enough to carry out the procedure described in Algorithm \ref{alg:embedding_calc} to obtain its \emph{embeddings} from \emph{CodeBERT}.
 
 \begin{algorithm}[H]
-\caption{Generación de embeddings a partir de código fuente}
+\caption{Generating embeddings from source code}
 \label{alg:embedding_calc}
 \begin{algorithmic}[1]
-\State Inicializar lista vacía \texttt{embeddings}
-\For{cada \texttt{código} en la lista de códigos}
+\State Initialize empty list \texttt{embeddings}
+\For{each \texttt{code} in the list of codes}
     \State \textbf{try:}
-	        \State Tokenizar el \texttt{código}
-	        \State Crear secuencia de tokens:
-	        \State \hspace{\algorithmicindent} [CLS] + tokens\_código + [SEP] + [EOS]
-	        \State \hspace{\algorithmicindent} \textit{// CLS: token de inicio de secuencia}
-	        \State \hspace{\algorithmicindent} \textit{// SEP: token separador}
-	        \State \hspace{\algorithmicindent} \textit{// EOS: token de fin de secuencia}
-	        \State Convertir tokens a IDs
-	        \State Calcular embedding usando el modelo
-	        \State Añadir \{código, embedding\} a \texttt{embeddings}
+	        \State Tokenize the \texttt{code}
+	        \State Create token sequence:
+	        \State \hspace{\algorithmicindent} [CLS] + code\_tokens + [SEP] + [EOS]
+	        \State \hspace{\algorithmicindent} \textit{// CLS: start-of-sequence token}
+	        \State \hspace{\algorithmicindent} \textit{// SEP: separator token}
+	        \State \hspace{\algorithmicindent} \textit{// EOS: end-of-sequence token}
+	        \State Convert tokens to IDs
+	        \State Compute embedding using the model
+	        \State Append \{code, embedding\} to \texttt{embeddings}
     \State \textbf{except:}
-	        \State Imprimir mensaje de error
+	        \State Print error message
 \EndFor
 \end{algorithmic}
 \end{algorithm}
 
-Además, se almacenaron los \emph{embeddings} normalizados. La normalización de \emph{embeddings} ajusta los vectores para que tengan una magnitud uniforme, comúnmente de longitud 1. Esto facilita comparaciones y cálculos posteriores al eliminar diferencias en escalas. Para ello usamos la biblioteca \emph{normalize} de \emph{scikit-learn} \cite{sklearn_normalize}.
+In addition, the normalized \emph{embeddings} were stored. \emph{Embedding} normalization adjusts the vectors so that they have a uniform magnitude, commonly of length 1. This facilitates subsequent comparisons and calculations by eliminating differences in scale. For this purpose we used the \emph{normalize} function from \emph{scikit-learn} \cite{sklearn_normalize}.
 
-La ausencia de normalización en los \emph{embeddings} puede generar diversos problemas en el procesamiento de lenguaje natural. El más significativo es el denominado ``efecto de magnitud'', donde vectores con magnitudes mayores pueden dominar inadecuadamente en cálculos de similitud coseno, independientemente de su verdadera similitud semántica \cite{mu2018all}. Por ejemplo, en búsqueda semántica, un documento largo podría aparecer como más relevante simplemente porque sus vectores tienen mayor magnitud, no porque sea realmente más similar a la consulta.
+Without normalization, measures that depend on vector length, such as the dot product and the Euclidean distance, reflect differences in magnitude as well as in direction. Cosine similarity, by contrast, is unaffected by length, since it is the dot product of the normalized vectors. This distinction matters here because \emph{K-means} relies on Euclidean distance. For vectors of length 1, the squared Euclidean distance equals $2(1-\cos\theta)$, where $\theta$ is the angle between them, so distances between normalized \emph{embeddings} depend only on their directions. After PCA, this holds only approximately.
 
-Un caso documentado de este fenómeno ocurre en sistemas de recomendación basados en \emph{embeddings}. Li et al. \cite{li2020improving} demostraron que, sin normalización, las recomendaciones tendían a favorecer elementos con \emph{embeddings} de mayor magnitud, lo que resultaba en sesgos sistemáticos hacia ciertos tipos de contenido, independientemente de su relevancia real para el usuario. En sus experimentos, la normalización mejoró la precisión de las recomendaciones en un 15\% al eliminar estos sesgos indeseados.
+More generally, the geometry of \emph{embeddings} can affect how well they perform in similarity tasks. Mu et al. \cite{mu2018all} showed that simple postprocessing of word vectors, consisting of subtracting their common mean and removing a few dominant directions, improves results across several lexical and sentence-level tasks. We therefore stored both versions of the \emph{embeddings} in order to compare them.
 
-\subsubsection{Carga} \textbf{ }
+\subsubsection{Load} \textbf{ }
 
-Para almacenar los tres conjuntos de datos previamente mencionados, se optó por un tipo de base No-SQL, MongoDB que se creó localmente. Los motivos son varios:
+To store the three datasets mentioned above, a NoSQL database, MongoDB, was chosen and created locally. There are several reasons for this:
 \begin{itemize}
-    \item \textbf{Flexibilidad en el esquema}: MongoDB, al ser una base de datos NoSQL, permite trabajar con un esquema flexible. Esto es especialmente útil en este trabajo, ya que los datos presentan diferentes tipos y estructuras que pueden evolucionar con el tiempo. La flexibilidad de MongoDB permite la adaptación del modelo de datos sin necesidad de realizar cambios complejos en el esquema.
-    
-    \item \textbf{Facilidad de uso}: La sintaxis de MongoDB es sencilla e intuitiva, lo que simplifica su uso y permite concentrarse en el análisis y manipulación de los datos en lugar de en la configuración del entorno.
-    
-    \item \textbf{Documentación abundante}: MongoDB cuenta con una amplia documentación lo que facilitó mucho el trabajo con esta herramienta. 
-    
-    \item \textbf{Manejo eficiente de grandes volúmenes de datos}: Dado que MongoDB almacena los datos en formato BSON (una representación binaria de JSON), es capaz de manejar grandes volúmenes de datos de manera eficiente.
-    
-    \item \textbf{Capacidad de escalabilidad horizontal}: MongoDB permite la escalabilidad horizontal mediante la adición de nodos al clúster de base de datos. Esto es una ventaja importante si se prevé un crecimiento en el volumen de datos o en la demanda de las consultas. A sabiendas de que en un futuro podría agregarse información adicional por parte de los análisis posteriores, esto resulta particularmente útil \cite{MongoDB-docs}.
-    
-    \item \textbf{Integración con herramientas de análisis y desarrollo}: MongoDB se integra fácilmente con una amplia variedad de herramientas de análisis de datos, lenguajes de programación y bibliotecas, lo que facilita el desarrollo de aplicaciones y análisis de datos en entornos como Python. En particular, a la hora de implementar un conector para la base de datos creada localmente, se usó la biblioteca \emph{pymongo} \cite{pymongo}.
+    \item \textbf{Schema flexibility}: As a NoSQL database, MongoDB makes it possible to work with a flexible schema. This is especially useful in this work, since the data have different types and structures that may evolve over time. MongoDB's flexibility allows the data model to be adapted without complex changes to the schema.
+
+    \item \textbf{Ease of use}: MongoDB's syntax is simple and intuitive, which simplifies its use and makes it possible to concentrate on analyzing and manipulating the data rather than on configuring the environment.
+
+    \item \textbf{Abundant documentation}: MongoDB has extensive documentation, which greatly facilitated working with this tool.
+
+    \item \textbf{Efficient handling of large volumes of data}: Since MongoDB stores data in BSON format (a binary representation of JSON), it is able to handle large volumes of data efficiently.
+
+    \item \textbf{Horizontal scalability}: MongoDB allows horizontal scaling by adding nodes to the database cluster. This is an important advantage if growth is expected in the volume of data or in query demand. Knowing that additional information from subsequent analyses could be added in the future, this is particularly useful \cite{MongoDB-docs}.
+
+    \item \textbf{Integration with analysis and development tools}: MongoDB integrates easily with a wide variety of data analysis tools, programming languages and libraries, which facilitates application development and data analysis in environments such as Python. In particular, the \emph{pymongo} library \cite{pymongo} was used to implement a connector for the locally created database.
 \end{itemize}
 
-La base final obtenida finalmente, luego de aplicar el proceso de  ETL, se organizó con la estructura descrita en la Figura \ref{diagrama-base}.
+The final database obtained after applying the ETL process was organized with the structure described in Figure \ref{diagrama-base}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\textwidth]{imagenes/diagrama-base.png}
-    \caption{Esquema del diseño de la base obtenida luego de aplicar el proceso ETL..}
+    \caption{Diagram of the design of the database obtained after applying the ETL process.}
     \label{diagrama-base}
 \end{figure}
 
-Donde gran parte de los campos contenidos en la base de datos de la Figura  \ref{diagrama-base} fueron ya explicados en secciones anteriores. En cuanto a la colección \textbf{CodeAndEmbeddings}, se ahondará más adelante.
+Most of the fields contained in the database in Figure \ref{diagrama-base} have already been explained in previous sections. The \textbf{CodeAndEmbeddings} collection will be discussed in more depth later.
 
-La base de datos para guardar todos los datos pertinentes a este estudio fue \emph{hosteada} localmente. Esta decisión resultó conveniente por varias razones: primero, permitió un acceso rápido y eficiente a los datos; segundo, facilitó el control total sobre la seguridad y la integridad de la información; y tercero, eliminó la dependencia de servicios externos.
+The database used to store all the data relevant to this study was \emph{hosted} locally. This decision proved convenient for several reasons: first, it allowed fast and efficient access to the data; second, it facilitated full control over the security and integrity of the information; and third, it eliminated dependence on external services.
 
-Además, el \emph{hosting} local de la base de datos proporcionó flexibilidad para realizar consultas complejas y actualizaciones en tiempo real, lo que fue crucial para el análisis iterativo de los datos durante el desarrollo del proyecto.
+In addition, local \emph{hosting} of the database provided the flexibility to perform complex queries and real-time updates, which was crucial for the iterative analysis of the data during the development of the project.
 
-\section{Etapas de trabajo para el Análisis de los Datos}
+\section{Data analysis stages}
 
-\subsection{Reducción de la dimensionalidad}
+\subsection{Dimensionality reduction}
 
-El análisis de componentes principales (PCA) es una técnica de reducción de dimensionalidad que transforma datos de alta dimensión en un espacio de menor dimensión, conservando la mayor parte de la varianza original. Para \emph{embeddings} como los de \emph{CodeBERT}, es posible usar PCA para reducir la dimensionalidad de los vectores, preservando la información relevante y facilitando su visualización y análisis\cite{pca-musil}.
+Principal component analysis (PCA) is a dimensionality reduction technique that transforms high-dimensional data into a lower-dimensional space while preserving most of the original variance. For \emph{embeddings} such as those of \emph{CodeBERT}, PCA can be used to reduce the dimensionality of the vectors, preserving the relevant information and facilitating their visualization and analysis \cite{pca-musil}.
 
-PCA ofrece ventajas claras para \emph{embeddings}. Permite reducir los vectores a dos o tres dimensiones, permitiendo la detección de patrones en los datos \cite{pca-musil}. También ayuda a eliminar ruido y redundancias, mejorando la calidad del análisis posterior. Sin embargo, como señala Basirat \cite{pca-basirat}, tiene limitaciones con datos que no se ajustan a una distribución normal.
+PCA offers clear advantages for \emph{embeddings}. It allows vectors to be reduced to two or three dimensions, enabling the detection of patterns in the data \cite{pca-musil}. It also helps to eliminate noise and redundancies, improving the quality of subsequent analysis. However, as Basirat points out \cite{pca-basirat}, it has limitations with data that do not fit a normal distribution.
 
-Otra desventaja es el costo computacional de calcular la matriz de covarianza, especialmente para grandes volúmenes de datos. Esto puede ser un obstáculo en proyectos extensos de, por ejemplo, procesamiento del lenguaje natural\cite{pca-basirat}. Sin embargo, esta sigue siendo una herramienta valiosa para la reducción de dimensionalidad y la optimización en el manejo de \emph{embeddings}, motivo por el cual se usó para los análisis posteriores.
+Another disadvantage is the computational cost of calculating the covariance matrix, especially for large volumes of data. This can be an obstacle in extensive projects in, for example, natural language processing \cite{pca-basirat}. Nevertheless, it remains a valuable tool for dimensionality reduction and for optimizing the handling of \emph{embeddings}, which is why it was used for the subsequent analyses.
 
-Teniendo en cuenta las ventajas y limitaciones mencionadas anteriormente, se usó la técnica de PCA para reducir la dimensionalidad de los \emph{embeddings}, los cuales en su estado original poseen 768 dimensiones. Se realizaron pruebas comparativas de agrupamiento utilizando los vectores originales de 768 dimensiones, sin embargo, estos no mostraron mejoras significativas en los resultados respecto a los obtenidos con la reducción dimensional, por lo que se optó por mantener el uso de PCA para los análisis posteriores.
+Taking into account the advantages and limitations mentioned above, PCA was used to reduce the dimensionality of the \emph{embeddings}, which originally have 768 dimensions. Comparative clustering tests were performed using the original 768-dimensional vectors; however, these did not show significant improvements over the results obtained with dimensionality reduction, so it was decided to keep using PCA for the subsequent analyses.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.6\textwidth]{imagenes/varianza-explicada.png}
-    \caption{Varianza explicada en base a la aplicación de PCA a los \emph{embeddings}.}
+    \caption{Explained variance from applying PCA to the \emph{embeddings}.}
     \label{varianzaPCA}
 \end{figure}
 
-Luego de aplicar la técnica de PCA, la varianza explicada observada en la Figura \ref{varianzaPCA} se la comparó con la de trabajos similares, como el de \emph{user2-code2vec: Embeddings for Profiling Students Based on Distributional Representations of Source Code} \cite{user2code} en el que proponen una metodología para perfilar a estudiantes individuales de ciencias de la computación según su diseño de programación, utilizando \emph{embeddings}. Azcona et al. mencionan que, hablando de los embeddings con los que estaban trabajando, \emph{Los vectores se transforman a 2 dimensiones utilizando PCA. La varianza retenida es muy baja (entre 2\% y 6\%)}. Cabe destacar igualmente que, si bien a raíz de lo anterior no se esperaba una varianza explicada muy alta, en el trabajo de Azcona et al. el tamaño de los vectores generados es casi veinte veces mayor que el de los generados por \emph{CodeBERT}.
+After applying PCA, the explained variance shown in Figure \ref{varianzaPCA} was compared with that of similar works, such as \emph{user2code2vec: Embeddings for Profiling Students Based on Distributional Representations of Source Code} \cite{user2code}, which proposes a methodology for profiling individual computer science students according to their programming design, using \emph{embeddings}. Azcona et al. also project their student vectors onto two dimensions with PCA and report that only between 2\% and 6\% of the variance is retained. A very high explained variance was therefore not expected here either, although their raw student vectors, with 13,800 dimensions, are almost twenty times larger than those generated by \emph{CodeBERT}.
 
-\subsection{Extracción de información adicional}\label{subsec:extraccion}
+\subsection{Extraction of additional information}\label{subsec:extraccion}
 
-Sabemos que \emph{CodeBERT} captura la conexión semántica entre el lenguaje natural y el lenguaje de programación~\cite{codeBert}. En un análisis preliminar se investigó qué factores podían llegar a generar \emph{embeddings} diferentes para códigos semánticamente similares o idénticos. Con esto se esperaba encontrar características en el código sobre las cuales hacer foco para mejorar las futuras predicciones, de ser necesario. 
+We know that \emph{CodeBERT} captures the semantic connection between natural language and programming language~\cite{codeBert}. A preliminary analysis investigated which factors could generate different \emph{embeddings} for semantically similar or identical code. The aim was to find characteristics in the code on which to focus in order to improve future predictions, if necessary.
 
-Para ello, se tomó una producción de código de un alumno al azar del ejercicio de la primer unidad, \emph{tiene\_a}, el cual debería retornar $True$ de contener el \emph{string} de entrada la letra \emph{a}. A este se le hicieron pequeñas modificaciones, como, por ejemplo:
+To this end, a code production by a randomly chosen student was taken from the first-unit exercise \emph{tiene\_a}, which should return $True$ if the input \emph{string} contains the letter \emph{a}. Small modifications were made to it, such as:
 \begin{enumerate}
-    \item Modificación del nombre de las variables.
-    \item Cambio del $while$ por un $for$.
-    \item Inversión en el recorrido de la secuencia (en vez de principio a fin, de fin a principio).
-    \item Inclusión de $prints$.
-    \item Simplificación del código.
+    \item Changing the names of the variables.
+    \item Replacing the $while$ with a $for$.
+    \item Reversing the traversal of the sequence (from end to start instead of from start to end).
+    \item Including $prints$.
+    \item Simplifying the code.
 \end{enumerate}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{imagenes/codigo-similar.png}
-    \caption{Representación de los dos primeros componentes de PCA sobre los \emph{embeddings} de diferentes variantes del ejercicio \emph{tiene\_a}, donde el código original es el segundo de izquierda a derecha. El pequeño grupo formado alrededor de este corresponde a variaciones muy leves en el código, como inversión en el recorrido de la lista o cambio en el nombre de variables.}
+    \caption{Representation of the first two PCA components of the \emph{embeddings} of different variants of the \emph{tiene\_a} exercise, where the original code is the second from left to right. The small group formed around it corresponds to very slight variations in the code, such as reversing the traversal of the list or changing the names of variables.}
      \label{variaciones-codigo}
 \end{figure}
 
-Como era de esperarse, como muestra la Figura \ref{variaciones-codigo}, se observó que variantes muy similares del código (como, por ejemplo las propuestas por los ítems 1) y 3)) no se distanciaban mucho las unas de las otras. En la figura se puede observar también una clara tendencia en cuanto a la longitud del código y su representación en el plano. Además, diferencias cómo el uso de $for$ (los tres puntos comprendidos entre las dos cajas rojas) y el $while$ (aquellos comprendidos entre las cajas violetas) o la ausencia de ambos, tuvieron también un impacto significativo en los \emph{embeddings} y su representación en el plano de dos dimensiones.
+As expected, Figure \ref{variaciones-codigo} shows that very similar variants of the code (such as those proposed in items 1) and 3)) were not very distant from one another. The figure also shows a clear trend relating the length of the code to its representation in the plane. Furthermore, differences such as the use of $for$ (the three points between the two red boxes) and $while$ (those between the violet boxes), or the absence of both, also had a significant impact on the \emph{embeddings} and their representation in the two-dimensional plane.
 
-A partir de lo anterior, siendo que utilizar $for$ \emph{vs} $while$ puede cambiar la posición que ocupa el punto en el gráfico \ref{variaciones-codigo}, entonces se decidió incorporar el uso o no de estas primitivas a la tabla (ver Figura \ref{diagrama-base}, tabla CodeAndEmbeddings). No sólo hemos incorporado el dato de si se ha utilizado $for$/$while$ sino que también hemos incorporado el dato de la cantidad de $if$ que se ha utilizado y la cantidad de líneas que posee el código fuente, entre otros datos.
+Based on the above, given that using $for$ \emph{vs.} $while$ can change the position of the point in Figure \ref{variaciones-codigo}, it was decided to incorporate the use or non-use of these primitives into the table (see Figure \ref{diagrama-base}, CodeAndEmbeddings table). We incorporated not only whether $for$/$while$ was used but also the number of $if$ statements used and the number of lines in the source code, among other data.
 
-\subsection{Agrupamiento}
+\subsection{Clustering}
 
-La próxima sección abordará las técnicas de \emph{clustering} implementadas para agrupar estudiantes, basándose en los \emph{embeddings} y la reducción de dimensionalidad mediante la técnica de PCA con tres componentes.
+This section describes the \emph{clustering} techniques implemented to group students, based on the \emph{embeddings} and on dimensionality reduction using PCA with three components.
 
-\subsubsection{Kmeans}\textbf{ } 
+\subsubsection{K-means}\textbf{ }
 
-El algoritmo \emph{K-means} es una técnica de aprendizaje no supervisado ampliamente utilizada para resolver problemas de agrupamiento. Funciona dividiendo un conjunto de datos en \emph{k} \emph{clusters} ó grupos distintos. 
+The \emph{K-means} algorithm is an unsupervised learning technique widely used to solve clustering problems. It works by dividing a dataset into \emph{k} distinct \emph{clusters}, or groups.
 
-Primero, el algoritmo selecciona aleatoriamente \emph{k} centroides iniciales, que representan los centros de los \emph{clusters}. Luego, asigna a cada punto de datos al \emph{cluster} cuyo centro esté más cercano, basado en la distancia euclidea. Una vez asignados todos los puntos, se recalculan los centroides como la media de los puntos en cada \emph{cluster}. Este proceso de asignación y actualización de centroides se repite iterativamente hasta que las posiciones de los centroides ya no cambien significativamente, indicando que el algoritmo convergió. \cite{kmeans}
+First, the algorithm randomly selects \emph{k} initial centroids, which represent the centers of the \emph{clusters}. It then assigns each data point to the \emph{cluster} whose center is closest, based on Euclidean distance. Once all points have been assigned, the centroids are recalculated as the mean of the points in each \emph{cluster}. This process of assigning points and updating centroids is repeated iteratively until the positions of the centroids no longer change significantly, indicating that the algorithm has converged \cite{kmeans}.
 
-Sin embargo, el algoritmo \emph{K-means} presenta muchos desafíos que afectan negativamente su rendimiento. En primer lugar, en el proceso de inicialización del algoritmo uno debe especificar \emph{a priori} la cantidad de grupos en un conjunto de datos dado (el número \emph{k}), mientras que los centros de los grupos iniciales se seleccionan aleatoriamente. Además, el rendimiento del algoritmo es susceptible a la selección de este grupo inicial y, para conjuntos de datos grandes, determinar el número óptimo de grupos con el que comenzar se vuelve desafiante. Más aún, la selección aleatoria de los centros de los grupos iniciales a veces resulta en una convergencia local mínima debido a que se trata de un algoritmo \emph{greedy}. \cite{kmeans-limitaciones}.
+However, the \emph{K-means} algorithm presents many challenges that negatively affect its performance. First, in the initialization of the algorithm, the number of groups in a given dataset (the number \emph{k}) must be specified \emph{a priori}, while the centers of the initial groups are selected randomly. Moreover, the algorithm's performance is sensitive to the selection of these initial groups and, for large datasets, determining the optimal number of groups to start with becomes challenging. Furthermore, the random selection of the initial group centers sometimes results in convergence to a local minimum, since it is a \emph{greedy} algorithm \cite{kmeans-limitaciones}.
 
-Este algoritmo y otras variantes que serán mencionadas a continuación se utilizaran para intentar discriminar entre qué alumnos finalizarán o no el curso. 
+This algorithm, along with other variants mentioned below, will be used to try to discriminate between students who will and will not complete the course.
 
-\subsubsection{Elección del número de \emph{clusters}} \textbf{ } 
+\subsubsection{Choosing the number of \emph{clusters}} \textbf{ }
 
 
-Teniendo en cuenta las limitaciones mencionadas anteriormente, se eligió el \textbf{método del codo} para determinar el número óptimo \emph{k} de grupos en los análisis de \emph{clustering} que se detallarán en secciones posteriores. Esta técnica heurística proporciona un enfoque visual para optimizar el número de grupos en el algoritmo \emph{K-means}, permitiendo tomar una decisión fundamentada en criterios cuantitativos.
+Taking into account the limitations mentioned above, the \textbf{elbow method} was chosen to determine the optimal number \emph{k} of groups in the \emph{clustering} analyses detailed in later sections. This heuristic technique provides a visual approach to optimizing the number of groups in the \emph{K-means} algorithm, allowing a decision grounded in quantitative criteria.
 
-El método se implementa siguiendo estos pasos:
+The method is implemented in the following steps:
 \begin{enumerate}
-\item Se ejecuta el algoritmo \emph{K-means} iterativamente para diferentes valores de \emph{k}.
-\item Para cada iteración, se calcula la suma de los errores cuadráticos intra-cluster (\emph{Within-Cluster Sum of Squares, WCSS}).
-\item Se representa gráficamente la relación entre el \emph{WCSS} y el número de \emph{clusters}.
-\item Se identifica el punto de inflexión o ``codo'' en el gráfico, donde la tasa de disminución del \emph{WCSS} cambia significativamente.
+\item The \emph{K-means} algorithm is run iteratively for different values of \emph{k}.
+\item For each iteration, the \emph{Within-Cluster Sum of Squares (WCSS)} is calculated.
+\item The relationship between the \emph{WCSS} and the number of \emph{clusters} is plotted.
+\item The inflection point or ``elbow'' is identified in the plot, where the rate of decrease of the \emph{WCSS} changes significantly.
 \end{enumerate}
 
-El ``codo'' en la gráfica representa el punto de equilibrio donde el beneficio marginal de añadir más \emph{clusters} comienza a ser menos significativo en términos de la varianza explicada. Específicamente, el \emph{WCSS} mide la cohesión interna de los \emph{clusters} mediante la suma de las distancias euclidianas al cuadrado entre cada punto y el centroide de su \emph{cluster} asignado. La curva resultante típicamente muestra una disminución pronunciada inicial del \emph{WCSS} que luego se estabiliza, formando un ``codo''. Este punto de inflexión señala el número óptimo de \emph{clusters} que equilibra la complejidad del modelo con su capacidad explicativa.
+The ``elbow'' in the plot represents the break-even point at which the marginal benefit of adding more \emph{clusters} begins to be less significant in terms of explained variance. Specifically, the \emph{WCSS} measures the internal cohesion of the \emph{clusters} through the sum of the squared Euclidean distances between each point and the centroid of its assigned \emph{cluster}. The resulting curve typically shows a steep initial decrease in \emph{WCSS} that then stabilizes, forming an ``elbow''. This inflection point indicates the optimal number of \emph{clusters} that balances the complexity of the model with its explanatory power.
 
-La principal ventaja de este método radica en su capacidad para proporcionar una solución objetiva al problema de la selección del número de \emph{clusters}, eliminando la necesidad de basarse en suposiciones \emph{a priori} sobre la estructura de los datos \cite{metodo-codo}.
+The main advantage of this method is that it bases the choice of the number of \emph{clusters} on the data rather than on \emph{a priori} assumptions about their structure \cite{metodo-codo}. It remains a heuristic, however, and identifying the ``elbow'' involves some judgment when the curve has no sharp bend.
 
 \newpage
 \subsubsection{Fuzzy-c-means} \textbf{ }
 
-El algoritmo \emph{Fuzzy-c-means} es una técnica de agrupamiento que optimiza una función objetivo. Esta función minimiza la distancia entre los puntos de datos y los centros de los \emph{clusters}, ponderada por los valores de pertenencia difusa. El algoritmo itera entre actualizar los valores de pertenencia y los centros de los \emph{clusters} hasta alcanzar la convergencia. 
+The \emph{Fuzzy-c-means} algorithm is a clustering technique that optimizes an objective function. This function minimizes the distance between the data points and the centers of the \emph{clusters}, weighted by the fuzzy membership values. The algorithm iterates between updating the membership values and the \emph{cluster} centers until convergence is reached.
 
-Entre las ventajas del \emph{Fuzzy-c-means} se encuentra su capacidad para permitir la pertenencia parcial a múltiples \emph{clusters}, lo que lo hace más flexible que los métodos de agrupamiento tradicionales. Además, maneja bien \emph{clusters} de formas no esféricas y es más robusto ante \emph{outliers} en comparación con el algoritmo \emph{K-means} que mencionamos anteriormente.
+The main advantage of \emph{Fuzzy-c-means} is that it allows partial membership in multiple \emph{clusters}, which makes it more flexible than methods that assign each point to a single group. This is useful for points lying between groups. In its standard form it still relies on Euclidean distance, so, like \emph{K-means}, it favors roughly spherical \emph{clusters} and can be affected by \emph{outliers}.
 
-Sin embargo, \emph{Fuzzy-c-means} , al igual que \emph{K-means},  también requiere que se especifique el número de grupos \emph{a priori}. En consecuencia, también es sensible a la inicialización, lo que puede afectar los resultados finales. Además, tiene un mayor costo computacional en comparación con \emph{K-means}.
+However, like \emph{K-means}, \emph{Fuzzy-c-means} also requires the number of groups to be specified \emph{a priori}. Consequently, it is also sensitive to initialization, which can affect the final results. It also has a higher computational cost than \emph{K-means}.
 
-Chan et al. en ``\emph{Clustering of clusters}'' introducen una variante llamada \emph{Recursive Fuzzy-2-Mean} (RF2M), que extiende el \emph{Fuzzy-c-means} para agrupar \emph{clusters} existentes. Esta variante introduce una tercera clase para los puntos que no encajan bien en ninguno de los dos \emph{clusters} principales, añadiendo así más flexibilidad al método original \cite{fuzzy-k-means}.
+In ``\emph{Clustering of clusters}'', Chan et al. introduce a variant called \emph{Recursive Fuzzy-2-Mean} (RF2M), which extends \emph{Fuzzy-c-means} to group existing \emph{clusters}. This variant introduces a third class for points that do not fit well into either of the two main \emph{clusters}, thus adding more flexibility to the original method \cite{fuzzy-k-means}.
 
 \newpage
-\subsubsection{Evaluación} \textbf{ }
+\subsubsection{Evaluation} \textbf{ }
 
 \textbf{Adjusted Rand Index}
 
-El \textit{Adjusted Rand Index} (ARI) es una métrica utilizada para determinar la similitud entre dos resultados de agrupamiento (\emph{clustering}). La fórmula del ARI es:
+The \textit{Adjusted Rand Index} (ARI) is a metric used to determine the similarity between two \emph{clustering} results. The formula for the ARI is:
 
 \begin{equation}
-\text{ARI} = \frac{\text{RI} - \text{esperadoRI}}{\max \text{RI} - \text{esperadoRI}}
+\text{ARI} = \frac{\text{RI} - \text{expectedRI}}{\max \text{RI} - \text{expectedRI}}
 \end{equation}
 
-donde \textit{RI} representa el índice de Rand, el cual mide la similitud entre dos resultados de \emph{clustering} considerando todos los pares de puntos que son asignados al mismo o a diferentes clústeres en ambas asignaciones. El ARI toma un valor de 0 cuando la similitud observada entre dos resultados de \emph{clustering} es la misma que se esperaría por azar, y un valor de 1 cuando los dos resultados de \emph{clustering} son idénticos. Esta métrica es útil para evaluar si los resultados de agrupamientos en espacios de menor dimensión presentan similitudes entre sí \cite{ari}.
+where \textit{RI} represents the Rand index, which measures the similarity between two \emph{clustering} results by considering all pairs of points that are assigned to the same or to different clusters in both assignments. The ARI takes a value of 0 when the observed similarity between two \emph{clustering} results is the same as would be expected by chance, and a value of 1 when the two \emph{clustering} results are identical. This metric is useful for evaluating whether clustering results in lower-dimensional spaces are similar to one another \cite{ari}.
 
 
 \textbf{Normalized Mutual Information}
 
-El \textbf{NMI} (Normalized Mutual Information) es una métrica utilizada para evaluar la calidad de las particiones en la detección de comunidades en redes. Esta métrica mide la similitud entre la partición obtenida por un algoritmo de detección de comunidades y una partición de referencia (también llamada \emph{ground truth}). El NMI está normalizado para variar entre 0 y 1, donde 1 indica una coincidencia perfecta entre las particiones y 0 indica que no hay relación alguna entre ellas.
+\textbf{NMI} (Normalized Mutual Information) is a metric used to evaluate the quality of partitions in community detection in networks. It measures the similarity between the partition obtained by a community detection algorithm and a reference partition (also called the \emph{ground truth}). NMI is normalized to range between 0 and 1, where 1 indicates a perfect match between the partitions and 0 indicates that there is no relationship between them.
 
-La fórmula para calcular el NMI es la siguiente:
+The formula for calculating NMI is as follows:
 
 \[
 \text{NMI} = \frac{2 \cdot I(X; Y)}{H(X) + H(Y)}
 \]
 
-donde \( I(X; Y) \) representa la información mutua entre las particiones \(X\) y \(Y\), y \( H(X) \) y \( H(Y) \) son las entropías de \(X\) e \(Y\), respectivamente. Esta métrica es utilizada para comparar las divisiones obtenidas por diferentes métodos y verificar qué tan similares son a la partición de referencia, proporcionando una medida cuantitativa de la precisión en la detección de comunidades \cite{nmi}.
+where \( I(X; Y) \) represents the mutual information between partitions \(X\) and \(Y\), and \( H(X) \) and \( H(Y) \) are the entropies of \(X\) and \(Y\), respectively. This metric is used to compare the divisions obtained by different methods and to verify how similar they are to the reference partition, providing a quantitative measure of accuracy in community detection \cite{nmi}.
 
-\textbf{Similitud de Jaccard}
+\textbf{Jaccard similarity}
 
-El índice de similitud de Jaccard es una medida utilizada para calcular la similitud entre dos conjuntos. Dados dos conjuntos \( A \) y \( B \), el índice de Jaccard se define como el tamaño de la intersección dividido por el tamaño de la unión de los conjuntos. Formalmente, se expresa como:
+The Jaccard similarity index is a measure used to calculate the similarity between two sets. Given two sets \( A \) and \( B \), the Jaccard index is defined as the size of the intersection divided by the size of the union of the sets. Formally, it is expressed as:
 
 \[
 J(A, B) = \frac{|A \cap B|}{|A \cup B|}
 \]
 
-donde:
+where:
 \begin{itemize}
-    \item \( |A \cap B| \) representa el número de elementos que son comunes a ambos conjuntos \( A \) y \( B \).
-    \item \( |A \cup B| \) representa el número total de elementos únicos presentes en al menos uno de los conjuntos.
+    \item \( |A \cap B| \) represents the number of elements common to both sets \( A \) and \( B \).
+    \item \( |A \cup B| \) represents the total number of unique elements present in at least one of the sets.
 \end{itemize}
 
-Una forma alternativa de expresar esta fórmula es:
+An alternative way of expressing this formula is:
 
 \[
 J(A, B) = \frac{m_{11}}{m_{10} + m_{01} + m_{11}}
 \]
 
-donde:
+where:
 \begin{itemize}
-    \item \( m_{11} \) es el número de elementos presentes en ambos conjuntos.
-    \item \( m_{10} \) es el número de elementos presentes en \( A \) pero no en \( B \).
-    \item \( m_{01} \) es el número de elementos presentes en \( B \) pero no en \( A \).
+    \item \( m_{11} \) is the number of elements present in both sets.
+    \item \( m_{10} \) is the number of elements present in \( A \) but not in \( B \).
+    \item \( m_{01} \) is the number of elements present in \( B \) but not in \( A \).
 \end{itemize}
 
-El índice de Jaccard es útil para medir la similitud entre conjuntos en diversas aplicaciones, como la minería de datos y la comparación de características en grandes espacios de atributos. La métrica ignora las no-ocurrencias compartidas entre los conjuntos, ya que estas no proporcionan información relevante sobre su similitud \cite{jaccard}.
+The Jaccard index is useful for measuring the similarity between sets in various applications, such as data mining and the comparison of features in large attribute spaces. The metric ignores shared non-occurrences between the sets, since these do not provide relevant information about their similarity \cite{jaccard}.
 
 
-\subsection{Consideraciones sobre múltiples entregas}
+\subsection{Considerations on multiple submissions}
 
-Finalmente, mencionamos que los estudiantes tenían la posibilidad de entregar un ejercicio las veces que quisieran. Para simplificar el análisis, si bien se cargaron a la base todas las entregas de las unidades mencionadas, se consideraron únicamente las entregas finales de cada alumno. Este filtrado se realizó rápidamente ya que contábamos con el \emph{Timestamp} de cada archivo.
+Finally, we note that students were able to submit an exercise as many times as they wished. To simplify the analysis, although all submissions from the units mentioned were loaded into the database, only each student's final submissions were considered. This filtering was quick to perform, since we had the \emph{Timestamp} of each file.
 
 
-\chapter{Resultados y discusión}
-\section{Análisis individual de los ejercicios}
+\chapter{Results and discussion}
+\section{Individual analysis of the exercises}
 
-En una primera instancia, se evaluó para cada uno de los ejercicios entregables la distancia euclidiana entre los puntos generados después de realizar la mencionada reducción de la dimensionalidad para los alumnos en cada una de las 31 funciones entregadas. Con esto se esperaba ver grupos bien definidos y una correlación en cada instancia de evaluación entre ellos y los grupos de interés (esto es, estudiantes que terminaron \emph{vs} los que no). 
+As a first step, for each of the exercises to be submitted, the Euclidean distance was evaluated between the points generated after the dimensionality reduction described above, for the students in each of the 31 submitted functions. The expectation was to see well-defined groups and a correlation, at each assessment point, between them and the groups of interest (that is, students who finished \emph{vs.} those who did not).
 
-Para ello, se graficaron varios \emph{heatmaps} esperando ver en ellos distintos grupos de alumnos. 
+To this end, several \emph{heatmaps} were plotted in the hope of seeing distinct groups of students in them.
 
-Se observó que, en ejercicios que podrían considerarse más sencillos como, por ejemplo, el ejercicio \emph{tirar} de la unidad 5 que consistia en obtener el resultado de tirar un dado equilibrado de seis caras \emph{n} veces, o \emph{crear\_album} de la misma unidad que consistía en crear un ``álbum'' (un vector de ceros) de \emph{n} figuritas, habían grupos claramente definidos, como se observa en la Figura \ref{fig:figuras_juntas}. Dada la simpleza de los ejercicios en cuestión, no se encontraron grandes variaciones de código en general para este tipo de entregas. 
+It was observed that exercises that could be considered simpler had clearly defined groups, as can be seen in Figure \ref{fig:figuras_juntas}. Examples are the \emph{tirar} exercise from unit 5, which consisted of obtaining the result of rolling a fair six-sided die \emph{n} times, and \emph{crear\_album} from the same unit, which consisted of creating an ``album'' (a vector of zeros) of \emph{n} stickers. Given the simplicity of the exercises in question, no great variations in code were generally found for this type of submission.
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/heatmap-1-crear album.png}
-        \caption{Heatmap del ejercicio \emph{crear\_album}}
-        \label{fig:figura1}
+        \caption{Heatmap of the \emph{crear\_album} exercise}
+        \label{fig:figura1a}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/heatmap-1-tirar.png}
-        \caption{Heatmap del ejercicio \emph{tirar}}
-        \label{fig:figura2}
+        \caption{Heatmap of the \emph{tirar} exercise}
+        \label{fig:figura2a}
     \end{subfigure}
-    \caption{Ejemplos de ejercicios con grupos marcados, analizando las distancias entre las entregas de cada alumno con cada alumno}
+    \caption{Examples of exercises with marked groups, analyzing the pairwise distances between students' submissions}
     \label{fig:figuras_juntas}
 \end{figure}
 
 
-En otros ejemplos, como los de la Figura \ref{fig:figuras_juntas_dos}, en los cuales los ejercicios podían llegar a presentar una mayor dificultad o ambigüedad para los alumnos, los grupos no fueron tan claros. Este es el caso, por ejemplo, de los ejercicios \emph{es\_generala} de la unidad cinco y \emph{propagar} de la unidad cuatro. Para la primera, el comportamiento esperado para la función era que retornara \emph{True} si y sólo si los cinco dados de la lista tirada eran iguales. Para el segundo mencionado, los estudiantes debían escribir una función que recibiera una lista de fósforos (0: nuevo, 1: encendido, -1: carbonizado) y devolviera la lista con el fuego propagado a los fósforos nuevos adyacentes.
+In other examples, such as those in Figure \ref{fig:figuras_juntas_dos}, where the exercises could present greater difficulty or ambiguity for the students, the groups were not as clear. This is the case, for example, of the \emph{es\_generala} exercise from unit five and \emph{propagar} from unit four. For the former, the function was expected to return \emph{True} if and only if the five dice in the rolled list were equal. For the latter, students had to write a function that received a list of matches (0: new, 1: lit, -1: burnt out) and returned the list with the fire propagated to the adjacent new matches.
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/heatmap-1-propagar.png}
-        \caption{Heatmap del ejercicio \emph{propagar}}
-        \label{fig:figura1}
+        \caption{Heatmap of the \emph{propagar} exercise}
+        \label{fig:figura1b}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/heatmap-1-prob generala.png}
-        \caption{Heatmap del ejercicio \emph{es\_generala}}
-        \label{fig:figura2}
+        \caption{Heatmap of the \emph{es\_generala} exercise}
+        \label{fig:figura2b}
     \end{subfigure}
-    \caption{Ejemplos de ejercicios con grupos no marcados, analizando las distancias entre las entregas de cada alumno con cada alumno}
+    \caption{Examples of exercises without marked groups, analyzing the pairwise distances between students' submissions}
     \label{fig:figuras_juntas_dos}
 \end{figure}
 
 
 
-Cabe destacar que, a excepción de otros ejercicios típicamente introductorios en cursos como estos (como \emph{sumar}, \emph{máximo}, \emph{mínimo} dentro de otros), los gráficos como los que muestran las figuras anteriores fueron los predominantes, dando poca información. 
+It is worth noting that, with the exception of other exercises typically found in introductory courses such as these (\emph{sumar}, \emph{máximo} and \emph{mínimo}, among others), plots like those in the previous figures were predominant, providing little information.
 
-Se decidió entonces hacer foco en aquellos ejercicios en los que podían llegar a haber grupos mejor definidos. En un análisis posterior se exploró si estos grupos separaban de alguna manera a aquellos estudiantes que habían finalizado el curso de los que no. Para ello, se añadió como información adicional a las Figuras anteriores, quiénes habían finalizado el curso (\emph{id\_anon}) y quiénes no, como muestra la Figura  \ref{fig:figuras_juntas_tres}.
+It was therefore decided to focus on those exercises in which there might be better-defined groups. A subsequent analysis explored whether these groups in any way separated the students who had completed the course from those who had not. To this end, information on who had completed the course (\emph{id\_anon}) and who had not was added to the previous figures, as shown in Figure \ref{fig:figuras_juntas_tres}.
 
 \newpage
 \begin{figure}[H]
     \centering
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/heatmap-2-crear album.png}
-        \caption{Heatmap del ejercicio \emph{crear\_album}}
-        \label{fig:figura1}
+        \caption{Heatmap of the \emph{crear\_album} exercise}
+        \label{fig:figura1c}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/heatmap-2-tirar.png}
-        \caption{Heatmap del ejercicio \emph{tirar}}
-        \label{fig:figura2}
+        \caption{Heatmap of the \emph{tirar} exercise}
+        \label{fig:figura2c}
     \end{subfigure}
-    \caption{Ejemplos de ejercicios con grupos marcados, analizando las distancias entre las entregas de cada alumno con cada alumno con dendograma e indicador de qué estudiante finalizó el curso y cuál no.}
+    \caption{Examples of exercises with marked groups, analyzing the pairwise distances between students' submissions, with a dendrogram and an indicator of which students completed the course and which did not.}
     \label{fig:figuras_juntas_tres}
 \end{figure}
 
 
-Se observó que, como muestra la Figura  \ref{fig:figuras_juntas_tres} , con los grupos obtenidos, no era posible distinguir entre los dos grupos deseados analizando los ejercicios de manera individual. Esto se ve evidenciado en que los alumnos que abandonaron el curso se encuentran entremezclados con los que sí lo hicieron. Esta tendencia (o falta de ella) se vio en todos los \emph{heatmaps} que se realizaron. Tampoco fue posible extraer (al menos todavía) cuál fue el criterio por el cual se agruparon esos alumnos.
+As Figure \ref{fig:figuras_juntas_tres} shows, with the groups obtained it was not possible to distinguish between the two desired groups by analyzing the exercises individually. This is evidenced by the fact that the students who dropped out of the course are intermingled with those who completed it. This trend (or lack of one) was seen in all the \emph{heatmaps} produced. Nor was it possible to extract (at least not yet) the criterion by which those students were grouped.
 
 
-En un intento adicional por obtener información a partir de los ejercicios observados de manera atómica, se realizaron dos \emph{heatmaps} por ejercicio, ahora separando manualmente ambos grupos esperando ver sub-grupos diferenciados. Pero, como era de esperarse basándonos en el resultado anterior, la distribución de ambos grupos era similar, obteniéndose figuras muy similares a pesar de estar forzando esta distinción.
+In a further attempt to obtain information from the exercises observed atomically, two \emph{heatmaps} were produced per exercise, now manually separating the two groups in the hope of seeing differentiated subgroups. However, as was to be expected from the previous result, the distribution of the two groups was similar, yielding very similar figures despite this distinction being forced.
 
-\section{Evaluación del agrupamiento de manera global}
-Para esta sección, se analizaron varias métricas para evaluar el \emph{clustering} realizado. La evaluación rigurosa de los resultados del agrupamiento es fundamental por múltiples razones: permite validar la calidad de las agrupaciones obtenidas, asegura que los patrones descubiertos son significativos y no aleatorios, y facilita la comparación objetiva entre diferentes configuraciones del algoritmo. Además, dado que el \emph{clustering} es una técnica de aprendizaje no supervisado, estas métricas proporcionan una forma cuantitativa de verificar si los grupos identificados representan verdaderamente estructuras naturales en los datos.
+\section{Global evaluation of the clustering}
+For this section, several metrics were analyzed to evaluate the \emph{clustering} performed. Rigorous evaluation of the clustering results is fundamental for multiple reasons: it makes it possible to validate the quality of the groupings obtained, ensures that the patterns discovered are significant and not random, and facilitates objective comparison between different configurations of the algorithm. Moreover, since \emph{clustering} is an unsupervised learning technique, these metrics provide a quantitative way of verifying whether the groups identified truly represent natural structures in the data.
 
 \newpage
-\subsection{Métricas: ARI y NMI}
-Como se mencionó anteriormente, para cada ejercicio se realizó una \emph{clusterización} usando el método del codo. En el análisis de las agrupaciones generadas, se evaluó el grado de correspondencia entre las particiones obtenidas para cada ejercicio con las de los demás ejercicios. Para esto, se utilizaron dos métricas principales: el \emph{Indice de Información Mutua Normalizado} (NMI) \cite{nmi} y el \emph{Indice Rand Ajustado} (ARI) \cite{ari}. Los resultados de estas comparaciones pueden observarse en la Figura \ref{ari_nmi}, donde los valores de NMI y ARI para cada ejercicio se representan en relación con los demás.
+\subsection{Metrics: ARI and NMI}
+As mentioned above, a \emph{clustering} was performed for each exercise using the elbow method. In the analysis of the groupings generated, the degree of correspondence between the partitions obtained for each exercise and those of the other exercises was evaluated. For this, two main metrics were used: \emph{Normalized Mutual Information} (NMI) \cite{nmi} and the \emph{Adjusted Rand Index} (ARI) \cite{ari}. The results of these comparisons can be seen in Figure \ref{ari_nmi}, where the NMI and ARI values for each exercise are shown in relation to the others.
 
 \begin{figure}
     \centering
     \begin{subfigure}{0.7\textwidth}
         \includegraphics[width=\linewidth]{imagenes/ari.png}
         \caption{ARI}
-        \label{fig:figura1}
+        \label{fig:figura1d}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.7\textwidth}
         \includegraphics[width=\linewidth]{imagenes/nmi.png}
         \caption{NMI}
-        \label{fig:figura2}
+        \label{fig:figura2d}
     \end{subfigure}
-    \caption{\emph{Heatmaps} del ARI y NMI de todas las particiones generadas para cada ejercicio para evaluar su grado de correspondencia con los demás ejercicios.}
+    \caption{\emph{Heatmaps} of the ARI and NMI of all the partitions generated for each exercise, to evaluate their degree of correspondence with the other exercises.}
     \label{ari_nmi}
 \end{figure}
 
 
-Los bajos valores de NMI, observables en la Figura \ref{ari_nmi}, sugieren que la información compartida entre las particiones detectadas y la referencia es mínima. Esto significa que las divisiones obtenidas por el algoritmo no están alineadas con las categorías del otro ejercicio con las que se las está comparando, lo que indica una posible falta de coherencia en la identificación de las comunidades o grupos en los datos.
+The low NMI values seen in Figure \ref{ari_nmi} suggest that the information shared between the detected partitions and the reference is minimal. This means that the divisions obtained by the algorithm are not aligned with the categories of the other exercise with which they are being compared, indicating a possible lack of coherence in the identification of communities or groups in the data.
 
-Por otro lado, los bajos valores de ARI implican que la similitud entre las asignaciones de elementos a \emph{clusters} es baja en comparación con la asignación de referencia (o, como es este caso, a la partición generada para otro ejercicio).
+On the other hand, the low ARI values imply that the similarity between the assignments of elements to \emph{clusters} is low compared with the reference assignment (or, as in this case, the partition generated for another exercise).
 
-\subsection{Métricas: Índice de Jaccard}
-Para esta evaluación se analizaron las particiones de manera individual. Esto es, obviando a qué ejercicio pertenecían, se calculó el Índice de Similitud de Jaccard \cite{jaccard} para cada uno de los más de cien \emph{clusters} generados a lo largo de los 31 entregables.
+\subsection{Metrics: Jaccard index}
+For this evaluation, the partitions were analyzed individually. That is, disregarding which exercise they belonged to, the Jaccard Similarity Index \cite{jaccard} was calculated between all pairs of the more than one hundred \emph{clusters} generated across the 31 exercises.
 \newpage
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{imagenes/clusterxcluster.png}
-    \caption{Índice de similitud de Jaccard entre todos los \emph{clusters} generados ejercicio a ejercicio.}
+    \caption{Jaccard similarity index between all the \emph{clusters} generated exercise by exercise.}
      \label{jaccard}
 \end{figure}
 
 
-Mencionan Loginova et al. sobre la caracterización de dos grupos de alumnos (\emph{low} y \emph{high achievers}) a través de \emph{embeddings} usando PCA y \emph{Kmeans} que \emph{...la mayoría de los clusters no son fácilmente interpretables, ya que contienen una mezcla de ambas clases, siguiendo aproximadamente la distribución de las etiquetas objetivo}\cite{loginova2021embedding}.
+Loginova et al. report a comparable difficulty when applying \emph{K-means} to representations of students' activity on an online platform \cite{loginova2021embedding}. With representations based on activity counts and sessions, most clusters mixed students who passed and students who failed in roughly the overall class proportions. Representations learned from sequences of actions separated the two groups better.
 
 
-Cabe destacar que es razonable que entre \emph{clusters} de un mismo ejercicio, como se puede ver en la Figura \ref{jaccard}, el Índice de Jaccard sea bajo. Esto puede ser un indicador de una buena separación entre los \emph{clusters}. Sin embargo, hubiera sido deseable que entre distintos ejercicios el Índice de Jaccard fuera alto, indicando que estas particiones se sostienen a lo largo del curso e, idealmente, un indicador de a qué grupo (ya sea deserción o finalización) del curso pertenecen los estudiantes. 
+It is worth noting that it is reasonable for the Jaccard index to be low between \emph{clusters} of the same exercise, as can be seen in Figure \ref{jaccard}. This may be an indicator of good separation between the \emph{clusters}. However, it would have been desirable for the Jaccard index to be high between different exercises, indicating that these partitions hold throughout the course and, ideally, serving as an indicator of which group (dropout or completion) the students belong to.
 
-\section{Comparación por clusters en común}
+\section{Comparison by shared clusters}
 
-Alineados con la idea de encontrar un patrón a lo largo de todos los ejercicios a analizar, se observaron ahora los \emph{clusters} en común para cada estudiante. Esto es, en vez de calcular \emph{cluster} a \emph{cluster} qué estudiantes tenían en común, se indagó sobre, estudiante a estudiante, qué \emph{clusters} tenían en común. 
+In line with the idea of finding a pattern across all the exercises analyzed, the \emph{clusters} that students had in common were now examined. That is, instead of calculating, \emph{cluster} by \emph{cluster}, which students they had in common, we investigated, student by student, which \emph{clusters} they had in common.
 
-Para analizar la similitud en las agrupaciones de estudiantes a lo largo de todo el curso, se generó entonces un \emph{heatmap} que muestra la cantidad de \emph{clusters} compartidos entre cada par de ejercicios. En este gráfico, cada celda representa el número de agrupaciones comunes entre los estudiantes, lo que permite visualizar patrones de consistencia en las asignaciones de \emph{clusters} a lo largo de los distintos ejercicios. 
+To analyze the similarity in the groupings of students throughout the course, a \emph{heatmap} was then generated showing the number of \emph{clusters} shared by each pair of students. In this plot, each cell represents the number of groupings that two students have in common, which makes it possible to visualize patterns of consistency in \emph{cluster} assignments across the different exercises.
 
-Este enfoque facilita identificar si ciertos grupos de estudiantes tienden a mantenerse unidos en las diferentes particiones generadas o si las agrupaciones varían significativamente entre ejercicios.
+This approach makes it easier to identify whether certain groups of students tend to stay together in the different partitions generated or whether the groupings vary significantly between exercises.
 
 \begin{figure}[H]
 
     \centering
     \includegraphics[width=0.5\textwidth]{imagenes/cluster.png}
-    \caption{Cantidad de \emph{clusters} compartidos por estudiante.}
+    \caption{Number of \emph{clusters} shared by each pair of students.}
     \label{cluster}
 \end{figure}
 
-Se puede observar en la Figura \ref{cluster} un grupo que comparte una gran cantidad de clusters en la esquina superior izquierda. Se buscó una manera de caracterizar este grupo, a partir de la matriz de \emph{clusters} compartidos generada para la realización del \emph{heatmap}.  
+In Figure \ref{cluster}, a group sharing a large number of clusters can be seen in the upper left corner. A way of characterizing this group was sought, based on the matrix of shared \emph{clusters} generated to produce the \emph{heatmap}.
 
 
 
 
 
-\subsection{Clique máximo}\textbf{ }
-Usando la biblioteca Networkx \cite{networkx}, se buscó para diferentes cantidades de \emph{clusters} compartidos, el \emph{clique} más grande con el siguiente código:
+\subsection{Maximum clique}\textbf{ }
+Using the NetworkX library \cite{networkx}, the largest \emph{clique} was sought for different numbers of shared \emph{clusters} with the following code:
 
 
 \begin{algorithm}[H]
-\caption{Encontrar el clique más grande con n clusters compartidos}
+\caption{Finding the largest clique with n shared clusters}
 \begin{algorithmic}[1]
-\Function{EncontrarCliqueMasGrande}{$n, \text{matriz\_de\_clusters\_compartidos}$}
-    \State $G \gets \text{Crear grafo vacío}$
-    \State $\text{id\_anons} \gets \text{índices de matriz\_de\_clusters\_compartidos}$
-    \State Añadir nodos $\text{id\_anons}$ a $G$
-    \For{cada par $(i, j)$ de nodos en $G$}
-        \If{$\text{matriz\_de\_clusters\_compartidos}[i, j] \geq n$}
-            \State Añadir arista $(i, j)$ a $G$
+\Function{FindLargestClique}{$n, \text{shared\_clusters\_matrix}$}
+    \State $G \gets \text{Create empty graph}$
+    \State $\text{id\_anons} \gets \text{indices of shared\_clusters\_matrix}$
+    \State Add nodes $\text{id\_anons}$ to $G$
+    \For{each pair $(i, j)$ of nodes in $G$}
+        \If{$\text{shared\_clusters\_matrix}[i, j] \geq n$}
+            \State Add edge $(i, j)$ to $G$
         \EndIf
     \EndFor
-    \State $\text{cliques} \gets \text{Encontrar todos los cliques máximos en } G$
-    \State $\text{clique\_mas\_grande} \gets \text{Clique más grande en cliques}$
-    \State \Return $\text{clique\_mas\_grande}$
+    \State $\text{cliques} \gets \text{Find all maximal cliques in } G$
+    \State $\text{largest\_clique} \gets \text{Largest clique in cliques}$
+    \State \Return $\text{largest\_clique}$
 \EndFunction
 \end{algorithmic}
 \end{algorithm}
 
-El código garantiza que todos los estudiantes en el \emph{clique} resultante comparten al menos \emph{n} \emph{clusters} entre sí debido a dos aspectos clave de su implementación. Primero, en la construcción del grafo, solo se crea una arista entre dos estudiantes si comparten \emph{n} o más \emph{clusters}. Esto significa que la existencia de una conexión en el grafo es equivalente a compartir al menos \emph{n} \emph{clusters}.
+The code guarantees that all students in the resulting \emph{clique} share at least \emph{n} \emph{clusters} with one another, owing to two key aspects of its implementation. First, in the construction of the graph, an edge is created between two students only if they share \emph{n} or more \emph{clusters}. This means that the existence of a connection in the graph is equivalent to sharing at least \emph{n} \emph{clusters}.
 
-Segundo, el algoritmo busca el \emph{clique} más grande en este grafo. Por definición, un \emph{clique} es un subgrafo completamente conectado, lo que significa que todos los nodos en el \emph{clique} están conectados directamente entre sí. Como en este grafo cada conexión representa compartir al menos \emph{n} \emph{clusters}, todos los estudiantes en el \emph{clique} resultante necesariamente comparten al menos \emph{n} \emph{clusters} con todos los demás miembros del \emph{clique}. Así, la combinación de la construcción selectiva del grafo y la búsqueda de \emph{cliques} asegura la propiedad deseada.
+Second, the algorithm searches for the largest \emph{clique} in this graph. By definition, a \emph{clique} is a fully connected subgraph, which means that all nodes in the \emph{clique} are directly connected to one another. Since each connection in this graph represents sharing at least \emph{n} \emph{clusters}, all students in the resulting \emph{clique} necessarily share at least \emph{n} \emph{clusters} with all the other members of the \emph{clique}. Thus, the combination of the selective construction of the graph and the search for \emph{cliques} ensures the desired property.
 
-En cuanto a la ejecución del algoritmo anterior, basados en los datos con los que se generó la Figura \ref{cluster} se comenzó a iterar buscando el \emph{clique} más grande para cada \emph{n} comenzando desde el muy optimista número de más de veintitrés \emph{clusters} en común, descendientemente. Cabe destacar que estas corridas se hicieron por separado debido a los extensos tiempos de ejecución que estas llevaron (de más de 14 horas las corridas preliminares con un Intel(R) Core(TM) i7-14700K   3.40 GHz y 64.0 GB de RAM) y se eligió este número por representar ``más de la mitad del curso''. Más específico aún, se trata del número de la última entrega de la última unidad anterior al primer parcial (el ejercicio \emph{medidas\_especies}), momento para el cual sería deseable tener una noción de quiénes continuarán con el curso.   
+Regarding the execution of the above algorithm, based on the data used to generate Figure \ref{cluster}, we began iterating in search of the largest \emph{clique} for each \emph{n}, starting from the very optimistic number of more than twenty-three \emph{clusters} in common and descending. It should be noted that these runs were performed separately because of their long execution times (more than 14 hours for the preliminary runs with an Intel(R) Core(TM) i7-14700K   3.40 GHz and 64.0 GB of RAM), and that this number was chosen because it represents ``more than half of the course''. More specifically, it is the number of the last submission of the last unit before the first midterm (the \emph{medidas\_especies} exercise), by which point it would be desirable to have an idea of who will continue with the course.
 
-Como es de esperarse, a medida que se decrementa dicho \emph{n}, la cantidad de alumnos en el \emph{clique} aumenta ya que se vuelve más laxa la condición para formar parte de él. Notamos sin embargo que, a medida que se reducía el \emph{n}, la proporción de alumnos que \emph{no habían terminado el curso} dentro del \emph{clique}, incrementaba.  Esta tendencia se observó hasta alcanzar los 13 \emph{clusters} en común, número a partir del cual la proporción comenzaba a disminuir nuevamente.
+As expected, as \emph{n} decreases, the number of students in the \emph{clique} increases, since the condition for belonging to it becomes laxer. We noted, however, that as \emph{n} was reduced, the proportion of students in the \emph{clique} who \emph{had not completed the course} increased. This trend was observed until reaching 13 \emph{clusters} in common, the number from which the proportion began to decrease again.
 
-De este grupo, denominado \emph{Clique-13}, compuesto por 222 estudiantes y representando un 27\% del alumnado, solo dos finalizaron el curso. El 99\% restante de este grupo corresponde a más de la mitad (54\%) de los estudiantes que no completaron el programa.
+Of this group, named \emph{Clique-13}, made up of 222 students and representing 27\% of the student body, only two completed the course. The remaining 99\% of this group corresponds to more than half (54\%) of the students who did not complete the program.
 
-Una vez caracterizada esta mayoría, fue necesario analizar qué entregas habían realizado de manera similar, con el objetivo de identificar en el futuro aquellos ejercicios que podrían servir de guía para realizar estas estimaciones.
+Once this majority had been characterized, it was necessary to analyze which submissions they had made in a similar way, with the aim of identifying exercises that could serve as a guide for making these estimates in the future.
 
-A partir de esto, se intentó clasificar a los estudiantes en tres grupos:
+On this basis, we attempted to classify the students into three groups:
 
 \begin{enumerate}
-    \item Los pertenecientes a \emph{Clique-13}, que en su vasta mayoría no finalizaron el curso
-    \item Los estudiantes que no pertenecían a \emph{Clique-13} y tampoco completaron la materia
-    \item Aquellos que continuaron con el programa hasta su finalización
+    \item Those belonging to \emph{Clique-13}, the vast majority of whom did not complete the course
+    \item Students who did not belong to \emph{Clique-13} and did not complete the course either
+    \item Those who continued with the program until its completion
 \end{enumerate}
 
 
-\subsection{Separación por grupos}\textbf{ }
+\subsection{Separation by groups}\textbf{ }
 
-Con el objetivo de caracterizar cada subgrupo, se analizaron los patrones de entrega de ejercicios de los tres grupos identificados. Los resultados de este análisis se visualizaron en los \emph{heatmaps} de las Figuras \ref{fig:final}, \ref{fig:clique} y \ref{fig:noclique}, donde se representa la distribución temporal de las entregas realizadas por cada grupo a lo largo del curso.
+In order to characterize each subgroup, the exercise submission patterns of the three groups identified were analyzed. The results of this analysis were visualized in the \emph{heatmaps} in Figures \ref{fig:final}, \ref{fig:clique} and \ref{fig:noclique}, which represent the temporal distribution of the submissions made by each group throughout the course.
 \newpage
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.5\textwidth]{imagenes/entregas - finalizados.png}
-\caption{Alumnos que finalizaron el curso.}
+\caption{Students who completed the course.}
 \label{fig:final}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.5\textwidth]{imagenes/entregas - clique13.png}
-\caption{Alumnos con más de 13 \emph{clusters} en común.}
+\caption{Students with at least 13 \emph{clusters} in common (\emph{Clique-13}).}
 \label{fig:clique}
 \end{figure}
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.5\textwidth]{imagenes/entregas - no-clique13.png}
-\caption{Alumnos que no finalizaron el curso, que no pertenecen al grupo anterior.}
+\caption{Students who did not complete the course and do not belong to the previous group.}
 \label{fig:noclique}
 \end{figure}
 
-Se puede observar entonces en la Figura  \ref{fig:clique} que los alumnos que componen este grupo de interés no solamente realizaron entregas similares a lo largo del curso si no que se trata del grupo que dejó de realizar entregas a partir del primer parcial (ejercicio \emph{medidas\_de\_especies}). Esto podría servir entonces como un indicador para saber quiénes continuarán pasada esta primer instancia de evaluación y quiénes no, basado únicamente en las producciones de código de alumnos.
+Figure \ref{fig:clique} shows that the students who make up this group of interest not only made similar submissions throughout the course but are also the group that stopped submitting from the first midterm onwards (the \emph{medidas\_de\_especies} exercise). This could therefore serve as an indicator of who will and will not continue past this first assessment, based solely on students' code productions.
 
-En cuanto a los estudiantes que continuaron con las entregas pasada este examen y aquellos que sí terminaron el curso, se observó que los ejercicios entregados por ambos grupos son similares. Siguiendo el lineamiento de la Figura \ref {cluster}, se analizaron los grupos en común, ahora específicamente para distinguir entre los estudiantes que no abandonaron después del primer parcial, como muestra la Figura \ref {cluster2}.
+As for the students who continued submitting after this exam and those who did complete the course, it was observed that the exercises submitted by the two groups are similar. Following the approach of Figure \ref {cluster}, the groups in common were analyzed, now specifically to distinguish among the students who did not drop out after the first midterm, as shown in Figure \ref {cluster2}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\textwidth]{imagenes/clusters-no-13.png}
-    \caption{Número de  \emph{clusters} en común de estudiantes que continuaron realizando entregas luego del primer parcial.}
+    \caption{Number of \emph{clusters} in common among students who continued submitting after the first midterm.}
     \label{cluster2}
 \end{figure}
 
-Habiendo observado el pequeño grupo que parecería haber en la esquina inferior derecha de la Figura \ref {cluster2} se realizó un procedimiento similar al anterior; comenzando desde un número de \emph{clusters} considerado elevado (17 para este caso) se fue evaluando el \emph{clique} máximo con esa cantidad de grupos en común y su proporción de estudiantes que no habían finalizado el curso. Se esperaba encontrar una manera de caracterizar a aquellos alumnos que continuaron con el curso más allá del primer parcial, pero no lo finalizaron. Sin embargo, no se observó una clara tendencia: el tamaño de los \emph{cliques} no era representativo (menor al 1\% del curso) e incluso entonces, no resultaron en grupos homogéneos. Esto es, los \emph{cliques} para estas instancias estaban conformados tanto por estudiantes que finalizarían y abandonarían el curso.
+Having observed the small group that appears to exist in the lower right corner of Figure \ref {cluster2}, a procedure similar to the previous one was carried out: starting from a number of \emph{clusters} considered high (17 in this case), the maximum \emph{clique} with that number of groups in common was evaluated, along with its proportion of students who had not completed the course. The hope was to find a way of characterizing the students who continued with the course beyond the first midterm but did not complete it. However, no clear trend was observed: the size of the \emph{cliques} was not representative (less than 1\% of the course) and, even then, they did not result in homogeneous groups. That is, the \emph{cliques} in these cases were made up both of students who would complete the course and of students who would drop out.
 
-Siendo difícil entonces distinguir por este medio, evidenciado en la falta de agrupaciones observables en la figura anterior, surgió la necesidad de adoptar nuevas medidas para mejorar estos resultados. 
+Since it was therefore difficult to make a distinction by this means, as evidenced by the lack of observable groupings in the previous figure, the need arose to adopt new measures to improve these results.
 
-\section{Nuevos enfoques para mejorar los resultados}
+\section{New approaches to improve the results}
 
-Para esta sección se intentó mejorar la separación entre aquellos alumnos que entregaron el primer examen parcial y aquellos que finalizaron el curso, entre quienes no fue posible distinguir en secciones anteriores. 
+This section describes attempts to improve the separation between students who took the first midterm exam and those who completed the course, between whom it was not possible to distinguish in previous sections.
 
-\subsection{Eliminación del código repetido}
+\subsection{Removal of repeated code}
 
-A partir del análisis anterior, se observó que, en algunos ejercicios, existía código idéntico entre distintos alumnos. Bajo la sospecha de que esto podía impactar negativamente en el desempeño general de la asignación de grupos, se identificó la proporción de entregas exactamente iguales por función. Para ello se analizaron tanto la cantidad absoluta de producciones de código idéntico en nuestra base, como el porcentaje que esta representaba dentro de cada ejercicio, como se observa en la Figura \ref{repetidos}. 
+The previous analysis showed that, in some exercises, there was identical code among different students. Suspecting that this could have a negative impact on the overall performance of the group assignment, we identified the proportion of exactly identical submissions per function. To do so, both the absolute number of identical code productions in our database and the percentage they represented within each exercise were analyzed, as can be seen in Figure \ref{repetidos}.
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/unique-1.png}
-        \caption{Cantidad total de código repetido y de código único por ejercicio}
+        \caption{Total amount of repeated code and unique code per exercise}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/unique-2.png}
-        \caption{Proporción de código repetido y de código único por ejercicio}
+        \caption{Proportion of repeated code and unique code per exercise}
     \end{subfigure}
-    \caption{Código repetido a lo largo de los 31 entregables, ordenados por orden cronológico. }
+    \caption{Repeated code across the 31 exercises, in chronological order. }
     \label{repetidos}
 \end{figure}
 
-Como es de esperarse, evidenciado en la Figura \ref{repetidos}, en ejercicios más sencillos la proporción de código idéntico es mayor. Esto podría deberse a la simpleza del funcionamiento esperado de dichas funciones (como, por ejemplo, en el caso \emph{suma}).
+As expected, and as evidenced in Figure \ref{repetidos}, the proportion of identical code is higher in simpler exercises. This could be due to the simplicity of the expected behavior of these functions (as, for example, in the case of \emph{suma}).
 
-A continuación, se realizó un \emph{mapeo} entre alumnos con código idéntico y el programa en cuestión. Una vez realizado esto, se generó un nuevo \emph{dataset} sin dichas producciones. Se realizó entonces el procedimiento similar anterior: Reducción de la dimensionalidad de los datos con códigos únicos usando PCA $\rightarrow$ Aplicación de \emph{Kmeans} $\rightarrow$ Re-inclusión de los alumnos que habían sido \emph{mapeados} y eliminados anteriormente. Luego, se realizó una comparación ejercicio a ejercicio entre el \emph{heatmap} original y aquél producto del procedimiento anterior. A modo de ejemplo, en la Figura \ref{heatmaps_repetidos} podemos observar el par de gráficos para el ejercicio \emph{obtener\_inclinaciones} .
+Next, a \emph{mapping} was made between students with identical code and the program in question. Once this was done, a new \emph{dataset} was generated without those productions. A procedure similar to the previous one was then carried out: dimensionality reduction of the data with unique code using PCA $\rightarrow$ application of \emph{K-means} $\rightarrow$ re-inclusion of the students who had previously been \emph{mapped} and removed. An exercise-by-exercise comparison was then made between the original \emph{heatmap} and the one resulting from this procedure. As an example, Figure \ref{heatmaps_repetidos} shows the pair of plots for the \emph{obtener\_inclinaciones} exercise.
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/codigo-reptido-original.png}
-        \caption{Datos originales.}
+        \caption{Original data.}
         \label{fig:figura3}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/codigo-reptido-uniques.png}
-        \caption{Datos sin código repetido.}
+        \caption{Data without repeated code.}
         \label{fig:figura4}
     \end{subfigure}
-    \caption{\emph{Heatmaps} para el ejercicio \emph{obtener\_inclinaciones} de la unidad tres con el agrupamiento realizado con los datos originales y con los datos sin el código repetido.}
+    \caption{\emph{Heatmaps} for the \emph{obtener\_inclinaciones} exercise from unit three, with the clustering performed on the original data and on the data without repeated code.}
     \label{heatmaps_repetidos}
 \end{figure}
 
-Como muestra la Figura \ref{heatmaps_repetidos}, a modo de ejemplo, no se observó una diferencia significativa entre el \emph{clustering} original y aquél realizado contemplando lo mencionado anteriormente para ninguno de los 31 ejercicios.
+As the example in Figure \ref{heatmaps_repetidos} shows, no significant difference was observed between the original \emph{clustering} and the one performed taking the above into account, for any of the 31 exercises.
 
-Como última medida, se observó la proporción \emph{cluster} a \emph{cluster} de alumnos que habían finalizado el curso, esperando ver una diferencia significativa, como muestra la Figura \ref{porcentajes}.
+As a final measure, the \emph{cluster}-by-\emph{cluster} proportion of students who had completed the course was examined, in the hope of seeing a significant difference, as shown in Figure \ref{porcentajes}.
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/porcentaje - original.png}
-        \caption{Datos originales.}
+        \caption{Original data.}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/porcentaje - unniques.png}
-        \caption{Datos sin código repetido.}
+        \caption{Data without repeated code.}
     \end{subfigure}
-    \caption{Comparación entre el porcentaje de alumnos que finalizaron el curso \emph{cluster} a \emph{cluster} para los datos originales y los datos después de haber \emph{mapeado} el código repetido.}
+    \caption{\emph{Cluster}-by-\emph{cluster} comparison of the percentage of students who completed the course, for the original data and for the data after \emph{mapping} the repeated code.}
     \label{porcentajes}
 \end{figure}
 
-Al analizar la Figura \ref{porcentajes}, se observaron dos aspectos relevantes:
+Two relevant aspects were observed when analyzing Figure \ref{porcentajes}:
 \begin{enumerate}
-     \item En los datos sin código repetido, la proporción de alumnos que finalizaron el curso mostró una distribución más homogénea entre los diferentes \emph{clusters}. Si bien inicialmente se esperaba encontrar diferencias más marcadas entre estas proporciones para cada ejercicio, lo cual habría indicado un agrupamiento más efectivo de los estudiantes, los resultados no reflejaron esta tendencia.
-     \item Por el contrario, los datos originales (con código repetido) mostraron una mejor diferenciación entre los dos grupos de estudiantes.
+     \item In the data without repeated code, the proportion of students who completed the course was more homogeneously distributed among the different \emph{clusters}. Although more marked differences between these proportions had initially been expected for each exercise, which would have indicated a more effective grouping of the students, the results did not reflect this trend.
+     \item By contrast, the original data (with repeated code) showed better differentiation between the two groups of students.
 \end{enumerate}
-Por lo tanto, los resultados sugieren que la presencia de código idéntico no tiene un impacto significativo en la \emph{clusterización} de los alumnos.
+Therefore, the results suggest that removing identical code does not improve the \emph{clustering} of the students.
 
-\subsection{Inserción de datos de interés}
-Para esta sección se le intentó hacer foco a ciertas características del código producido por los estudiantes, cuya extracción se comentó en la Sección~\ref{subsec:extraccion}. Se hizo un particular hincapié en el número de líneas, agregándolo como una nueva componente tanto en el vector de \emph{embeddings} como luego de su reducción de la dimensionalidad. En ninguno de los dos casos se observaron cambios significativos en el agrupamiento. Una posible explicación es que el modelo ya contempla estas características inherentes al código en cuestión, por lo que no parecería estar incorporándose información adicional. 
+\subsection{Insertion of data of interest}
+This section attempted to focus on certain characteristics of the code produced by the students, the extraction of which was discussed in Section~\ref{subsec:extraccion}. Particular emphasis was placed on the number of lines, which was added as a new component both to the \emph{embedding} vector and after its dimensionality reduction. In neither case were significant changes in the clustering observed. One possible explanation is that the model already takes these inherent characteristics of the code into account, so that no additional information would appear to be incorporated.
 
 
-\subsection{Usando \emph{embeddings} normalizados}
+\subsection{Using normalized \emph{embeddings}}
 
-Se analizó a continuación el efecto de la normalización de los \emph{embeddings} descrita en la Sección \ref{sec:normalizacion} en el agrupamiento. Para ello se realizó nuevamente un análisis análogo al de la Figura \ref{cluster}, obteniéndose resultados análogos, como muestra la Figura \ref{normalizados}.
+Next, the effect on the clustering of normalizing the \emph{embeddings}, as described in Section \ref{sec:normalizacion}, was analyzed. An analysis analogous to that of Figure \ref{cluster} was performed again, yielding analogous results, as shown in Figure \ref{normalizados}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.5\textwidth]{imagenes/cluster-normalized.png}
-    \caption{Cantidad de \emph{clusters} compartidos por estudiante con \emph{embeddings} normalizados.}
+    \caption{Number of \emph{clusters} shared by each pair of students with normalized \emph{embeddings}.}
     \label{normalizados}
 \end{figure}
 
-Esto no agregó información adicional por sobre lo realizado anteriormente. Tras haber replicado el procedimiento de los \emph{cliques}, estos retornaron resultados muy similares a los anteriores, teniendo como diferencia de apenas dos estudiantes por grupo. 
+This did not add any information beyond what had been done previously. When the \emph{clique} procedure was replicated, it returned results very similar to the previous ones, with a difference of barely two students per group.
 
 
 
 \subsection{Fuzzy-2-means}
 
-Una característica útil de \emph{Fuzzy-2-means} es que este permite que algunos puntos pertenezcan \emph{parcialmente} a un grupo. En pos de distinguir entre aquellos estudiantes que habían finalizado el curso y a los que habían continuado más allá del primer parcial pero sin terminar la materia, se aplicó \emph{Fuzzy-2-means} a los datos originales como muestra la Figura \ref{fuzzy}.
+A useful feature of \emph{Fuzzy-2-means} is that it allows some points to belong \emph{partially} to a group. In order to distinguish between the students who had completed the course and those who had continued beyond the first midterm but without completing it, \emph{Fuzzy-2-means} was applied to the original data, as shown in Figure \ref{fuzzy}.
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/porcentaje - original.png}
-        \caption{Datos originales con \emph{Kmeans}.}
+        \caption{Original data with \emph{K-means}.}
         \label{fig:figura5}
     \end{subfigure}
     \hfill
     \begin{subfigure}{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/porcentaje - fuzzy.png}
-        \caption{Datos originales con \emph{Fuzzy-2-means}.}
+        \caption{Original data with \emph{Fuzzy-2-means}.}
         \label{fig:figura6}
     \end{subfigure}
-    \caption{Comparación entre el porcentaje de alumnos que finalizaron el curso \emph{cluster} a \emph{cluster} para los datos originales con distintos algoritmos de agrupación.}
+    \caption{\emph{Cluster}-by-\emph{cluster} comparison of the percentage of students who completed the course, for the original data with different clustering algorithms.}
     \label{fuzzy}
 \end{figure}
 
-No se observaron alumnos a los cuales asignara parcialmente a un grupo, perteneciendo todos en su totalidad a alguno de los \emph{clusters} mostrados en la figura anterior. Sí se observó un incremento en la cantidad de \emph{clusters} que, si bien son más homogéneos, se debe a que estos son muy pequeños, contando con una cantidad de apenas algunos estudiantes. Luego, este algoritmo no proporcionó información adicional por sobre el \emph{Kmeans} tradicional, para este caso particular.
+No students were observed to be partially assigned to a group; all belonged entirely to one of the \emph{clusters} shown in the previous figure. An increase in the number of \emph{clusters} was observed; although these are more homogeneous, this is because they are very small, containing only a few students. Hence, this algorithm did not provide any information beyond that of traditional \emph{K-means} in this particular case.
 
-\section{Representando a los alumnos como un único vector}
+\section{Representing students as a single vector}
 
-Basándonos en los resultados anteriores, se exploró un nuevo enfoque que consistió en utilizar los vectores generados por el modelo \emph{CodeBERT}, concatenándolos según el orden cronológico del curso para obtener una única representación vectorial por estudiante. La hipótesis subyacente era que esta representación unificada permitiría una mejor discriminación entre los estudiantes que completaron el curso y aquellos que, si bien continuaron después del primer examen, no lo finalizaron.
+Based on the previous results, a new approach was explored that consisted of using the vectors generated by the \emph{CodeBERT} model and concatenating them in the chronological order of the course to obtain a single vector representation per student. The underlying hypothesis was that this unified representation would allow better discrimination between the students who completed the course and those who, although they continued after the first exam, did not complete it.
 
-\subsection{Vectores de ceros}
+\subsection{Zero vectors}
 
-Para implementar técnicas de reducción de dimensionalidad y agrupamiento, es fundamental que todos los vectores de estudiantes tengan la misma dimensión. Esto presentó un desafío importante: ¿cómo manejar las entregas no realizadas por los alumnos?
+To implement dimensionality reduction and clustering techniques, it is essential that all student vectors have the same dimension. This posed an important challenge: how should submissions not made by students be handled?
 
-En una primera aproximación, se construyó el vector de cada estudiante de la siguiente manera:
+In a first approach, each student's vector was constructed as follows:
 
 \begin{itemize}
-    \item \textbf{Para entregas realizadas}: se utilizó el \emph{embedding} generado por \emph{CodeBERT} correspondiente a dicha entrega.
-    \item\textbf{Para entregas ausentes}: se insertó un vector de 768 ceros (coincidiendo con la dimensión del \emph{output} de \emph{CodeBERT}).
+    \item \textbf{For submissions made}: the \emph{embedding} generated by \emph{CodeBERT} for that submission was used.
+    \item\textbf{For missing submissions}: a vector of 768 zeros was inserted (matching the dimension of the \emph{CodeBERT} \emph{output}).
 \end{itemize}
 
-Luego, como muestra la Figura \ref{fig: zeros}, se analizó cómo variaba el agrupamiento con la inserción de cada nueva producción de código de los estudiantes.
+Then, as shown in Figure \ref{fig: zeros}, we analyzed how the clustering varied with the insertion of each new code production by the students.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{imagenes/fill functiontodos_los_graficos_en_una_sola_figura_6.png}
-    \caption{Evolución del agrupamiento mediante PCA y \emph{Kmeans} (k = 2) a lo largo del curso. Cada gráfico representa la adición secuencial de ejercicios, donde las entregas faltantes se completaron con vectores nulos.}
+    \includegraphics[width=\textwidth]{imagenes/zerostodos_los_graficos_en_una_sola_figura_6.png}
+    \caption{Evolution of the clustering using PCA and \emph{K-means} (k = 2) throughout the course. Each plot represents the sequential addition of exercises, where missing submissions were filled with zero vectors.}
     \label{fig: zeros}
 \end{figure}
 
-Como se observa en la Figura \ref{fig: zeros}, la separación entre grupos se vuelve más pronunciada a medida que se incorporan más ejercicios al análisis. Sin embargo, esta aparente mejora en la clasificación requiere un análisis más profundo, como se discutirá más adelante.
+As can be seen in Figure \ref{fig: zeros}, the separation between groups becomes more pronounced as more exercises are incorporated into the analysis. However, this apparent improvement in classification requires deeper analysis, as will be discussed later.
 
-\subsection{Función vacía}
+\subsection{Empty function}
 
-Considerando que un vector de ceros podría no tener un significado semántico claro en el espacio vectorial de \emph{CodeBERT}, se implementó una segunda estrategia. En este caso, las entregas faltantes se representaron mediante el \emph{embedding} de una ``función vacía'' específica para cada ejercicio. El proceso de construcción fue el siguiente:
+Considering that a vector of zeros might not have a clear semantic meaning in the \emph{CodeBERT} vector space, a second strategy was implemented. In this case, missing submissions were represented by the \emph{embedding} of an ``empty function'' specific to each exercise. The construction process was as follows:
 
 \begin{itemize}
-    \item \textbf{Para entregas realizadas}: se mantuvo el \emph{embedding} original de \emph{CodeBERT}.
-    \item \textbf{Para entregas ausentes}: se generó el \emph{embedding} de una función vacía contextualizada al ejercicio correspondiente.
+    \item \textbf{For submissions made}: the original \emph{CodeBERT} \emph{embedding} was kept.
+    \item \textbf{For missing submissions}: the \emph{embedding} of an empty function contextualized to the corresponding exercise was generated.
 \end{itemize}
 
-Por ejemplo, para el ejercicio \emph{buscar\_u\_elemento}, la función vacía se definió como el descrito en el Listing \ref{vacia}. 
+For example, for the \emph{buscar\_u\_elemento} exercise, the empty function was defined as shown in Listing \ref{vacia}.
 
-\begin{lstlisting}[style=pythonstyle, label={vacia}, caption={Ejemplo de función vacía para un ejercicio del curso.}]
+\begin{lstlisting}[style=pythonstyle, label={vacia}, caption={Example of an empty function for an exercise in the course.}]
 def buscar_u_elemento():
     pass
 \end{lstlisting}
 
-Luego, análogo a la Figura \ref{fig: zeros}, como muestra la Figura \ref{fig: fill func}, se analizó cómo variaba el agrupamiento con la inserción de cada nueva producción de código de los estudiantes.
+Then, analogously to Figure \ref{fig: zeros}, as shown in Figure \ref{fig: fill func}, we analyzed how the clustering varied with the insertion of each new code production by the students.
 
 \newpage
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{imagenes/zerostodos_los_graficos_en_una_sola_figura_6.png}
-    \caption{Evolución del agrupamiento utilizando PCA y \emph{Kmeans} (k = 2) a lo largo del curso. Los ejercicios no entregados se representaron mediante el \emph{embedding} de una función vacía contextualizada.}
+    \includegraphics[width=\textwidth]{imagenes/fill functiontodos_los_graficos_en_una_sola_figura_6.png}
+    \caption{Evolution of the clustering using PCA and \emph{K-means} (k = 2) throughout the course. Exercises not submitted were represented by the \emph{embedding} of a contextualized empty function.}
     \label{fig: fill func}
 \end{figure}
 
-En la Figura \ref{fig: fill func}, se observa una tendencia similar a la del enfoque anterior: la separación entre grupos se acentúa conforme se incorporan más ejercicios al análisis. Las diferencias entre ambos métodos de completado no resultan sustanciales en términos de la calidad del agrupamiento.
+Figure \ref{fig: fill func} shows a trend similar to that of the previous approach: the separation between groups becomes more pronounced as more exercises are incorporated into the analysis. The differences between the two filling methods are not substantial in terms of clustering quality.
 
-\subsection{Análisis de la proporción de entregas}
+\subsection{Analysis of the proportion of submissions}
 
-Para comprender mejor la naturaleza de los agrupamientos observados, se realizó un análisis complementario examinando la proporción de entregas por ejercicio, como muestra la Figura \ref{entregas}.
+To better understand the nature of the groupings observed, a complementary analysis was carried out examining the proportion of submissions per exercise, as shown in Figure \ref{entregas}.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=\textwidth]{imagenes/proporcion - entregas (1).png}
-    \caption{Distribución temporal de las entregas realizadas por ejercicio, expresada como proporción del total de estudiantes en orden cronológico.}
+    \caption{Temporal distribution of the submissions made per exercise, expressed as a proportion of the total number of students, in chronological order.}
      \label{entregas}
 \end{figure}
 
-Al contrastar esta información con los resultados de agrupamiento (Figuras \ref{fig: zeros} y \ref{fig: fill func}), se reveló un patrón significativo: la aparente mejora en la clasificación está más relacionada con la tasa de participación que con las características intrínsecas de las soluciones. Por ejemplo, para el ejercicio \emph{experimento\_figus}, aunque el \emph{cluster\_0} contiene un 74\% de estudiantes que finalizaron el curso, este porcentaje aumenta al 80\% cuando se considera únicamente a quienes entregaron dicho ejercicio.
+Contrasting this information with the clustering results (Figures \ref{fig: zeros} and \ref{fig: fill func}) revealed a significant pattern: the apparent improvement in classification is more closely related to the participation rate than to the intrinsic characteristics of the solutions. For example, for the \emph{experimento\_figus} exercise, although \emph{cluster\_0} contains 74\% of students who completed the course, this percentage rises to 80\% when only those who submitted that exercise are considered.
 
-Es notable que en las etapas iniciales del curso, las proporciones entre grupos se mantienen cercanas al 50\%, sugiriendo una clasificación poco efectiva. Este análisis nos lleva a concluir que el algoritmo de agrupamiento está capturando principalmente patrones de participación (entregas realizadas vs. no realizadas) en lugar de características distintivas entre estudiantes que completarán o no el curso. Esta observación sugiere que la mera presencia o ausencia de entregas podría ser un predictor más simple y efectivo que el análisis del contenido de las soluciones para este propósito específico.
+It is notable that in the early stages of the course the proportions between groups remain close to 50\%, suggesting that the classification is not very effective. This analysis leads us to conclude that the clustering algorithm is mainly capturing participation patterns (submissions made vs. not made) rather than distinctive characteristics between students who will and will not complete the course. This observation suggests that the mere presence or absence of submissions could be a simpler and more effective predictor than the analysis of the content of the solutions for this specific purpose.
 
-Adicionalmente, se calculó el coeficiente de correlación de Spearman para evaluar la correlación entre ambos modelos de asignación y la cantidad de entregas por alumno, como se ilustra en la Figura \ref{spearman}. Los resultados muestran un incremento significativo del coeficiente después de la entrega número 15, coincidente con el primer parcial, fenómeno atribuible a que los vectores de cada estudiante reflejan de manera más precisa las entregas realizadas en dichas instancias.
+Additionally, Spearman's correlation coefficient was calculated to evaluate the correlation between both assignment models and the number of submissions per student, as illustrated in Figure \ref{spearman}. The results show a significant increase in the coefficient after submission number 15, coinciding with the first midterm, a phenomenon attributable to the fact that each student's vectors more accurately reflect the submissions made at those points.
 
 \begin{figure}[H]
     \centering
     \begin{subfigure}[t]{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/spearman_evolution.png}
-        \caption{Coeficiente de Spearman para grupo asignado con un único vector por alumno con vector correspondiente a la función vacía para las entregas no realizadas y alumnos que entregaron en cada instancia.}
+        \caption{Spearman coefficient between the group assigned using a single vector per student, with the empty-function vector for submissions not made, and the students who submitted at each point.}
         \label{spearman_data}
     \end{subfigure}
    \hspace{0.05\textwidth}
     \hfill
     \begin{subfigure}[t]{0.45\textwidth}
         \includegraphics[width=\linewidth]{imagenes/spearman_evolution_zeros.png}
-        \caption{Coeficiente de Spearman para grupo asignado con un único vector por alumno con vector de ceros para las entregas no realizadas y alumnos que entregaron en cada instancia.}
+        \caption{Spearman coefficient between the group assigned using a single vector per student, with a zero vector for submissions not made, and the students who submitted at each point.}
         \label{spearman_zeros}
     \end{subfigure}
-    \caption{Cálculo del coeficiente de correlación de Spearman entre alumnos que entregaron en cada instancia y su respectivo agrupamiento.}
+    \caption{Spearman correlation coefficient between the students who submitted at each point and their respective clustering.}
     \label{spearman}
-\end{figure} 
+\end{figure}
 
-Aún no se logró entonces caracterizar de manera efectiva a los estudiantes que, después del primer parcial, continúan realizando entregas, en contraste con aquellos que completan todo el curso. Esta diferenciación es importante para comprender mejor sus patrones de compromiso y desempeño a lo largo de la cursada. Aunque esta identificación temprana no se alcanzó en la primera mitad del curso, podríamos explorar su utilidad como predictor en etapas posteriores. De esta forma, podríamos anticipar, antes del segundo parcial, quiénes se mantendrán activos y probablemente se presentarán, permitiendo implementar estrategias de apoyo y retención más específicas para los estudiantes en riesgo de no finalizar.
+It was therefore still not possible to effectively characterize the students who continue submitting after the first midterm, in contrast to those who complete the entire course. This differentiation is important for better understanding their patterns of engagement and performance throughout the course. Although this early identification was not achieved in the first half of the course, we could explore its usefulness as a predictor at later stages. In this way, we could anticipate, before the second midterm, who will remain active and probably sit the exam, making it possible to implement more specific support and retention strategies for students at risk of not completing the course.
 
-\chapter{Conclusión}
+\chapter{Conclusion}
 
-Este trabajo abordó el análisis del comportamiento estudiantil en un curso Introductorio a Python en contexto de pandemia, centrándose exclusivamente en el análisis de las producciones de código de los alumnos. El objetivo principal fue identificar patrones que permitieran detectar grupos con mayor propensión a la deserción.
+This work addressed the analysis of student behavior in an introductory Python course in the context of the pandemic, focusing exclusively on the analysis of students' code productions. The main objective was to identify patterns that would make it possible to detect groups with a greater propensity to drop out.
 
-El \emph{dataset} analizado comprende las entregas de 819 estudiantes a lo largo del curso, considerando únicamente la última versión de cada ejercicio como producción definitiva. El preprocesamiento de los datos incluyó la anonimización del código, para preservar la privacidad del alumnado, y la limpieza de los datos, que permitió eliminar entregas incorrectas y reducir la cantidad de código no procesable por el modelo. Para garantizar la seguridad de esta información sensible, se implementó una base de datos \emph{local} que permitió el almacenamiento y procesamiento seguro de los datos.
+The \emph{dataset} analyzed comprises the submissions of 819 students throughout the course, considering only the last version of each exercise as the definitive production. Data preprocessing included the anonymization of the code, to preserve the students' privacy, and data cleaning, which made it possible to eliminate incorrect submissions and reduce the amount of code that could not be processed by the model. To guarantee the security of this sensitive information, a \emph{local} database was implemented that allowed the data to be stored and processed securely.
 
-En un primer análisis, se realizó un estudio detallado de las entregas examinando cada ejercicio de manera individual. Si bien se identificaron grupos claramente definidos para algunos ejercicios, no se encontró una correlación significativa entre estos patrones de agrupamiento y las variables objetivo de predicción. Esta falta de asociación sugiere que las características que definen los grupos no necesariamente están alineadas con los indicadores de rendimiento que se buscaba predecir.
+In a first analysis, a detailed study of the submissions was carried out, examining each exercise individually. Although clearly defined groups were identified for some exercises, no significant correlation was found between these clustering patterns and the target variables for prediction. This lack of association suggests that the characteristics that define the groups are not necessarily aligned with the performance indicators that we sought to predict.
 
-En un segundo análisis, se realizó una comparación exhaustiva entre todos los \emph{clusters} generados a lo largo del curso. Los resultados revelaron valores bajos tanto en los índices ARI (\emph{Adjusted Rand Index}) como NMI (\emph{Normalized Mutual Information}). De manera similar, los índices de Jaccard también mostraron valores reducidos. Estos resultados, en conjunto, sugieren una baja similitud estructural entre las diferentes particiones generadas, indicando que los patrones de agrupamiento varían significativamente entre las distintas etapas del curso.
+In a second analysis, an exhaustive comparison was made between all the \emph{clusters} generated throughout the course. The results revealed low values for both the ARI (\emph{Adjusted Rand Index}) and NMI (\emph{Normalized Mutual Information}). Similarly, the Jaccard indices also showed low values. Taken together, these results suggest low structural similarity between the different partitions generated, indicating that the clustering patterns vary significantly between the different stages of the course.
 
-En un tercer análisis, se examinó la distribución de \emph{clusters} compartidos por cada estudiante. Durante esta exploración, se identificó un grupo de particular interés: aquellos estudiantes que compartían 13 o más \emph{clusters} a lo largo del curso. Un análisis posterior reveló hallazgos significativos sobre este conjunto. No solo representaba más de la mitad de los estudiantes que eventualmente abandonarían la materia, sino que, más específicamente, englobaba a aquellos que la abandonarían después de la primera instancia de evaluación. Esta observación sugiere un patrón de comportamiento distintivo que podría servir como indicador temprano de deserción.
+In a third analysis, the distribution of \emph{clusters} shared by each student was examined. During this exploration, a group of particular interest was identified: students who shared at least 13 \emph{clusters} throughout the course. Subsequent analysis revealed significant findings about this set. Not only did it represent more than half of the students who would eventually drop out of the course but, more specifically, it encompassed those who would drop out after the first assessment. This observation suggests a distinctive behavior pattern that could serve as an early indicator of dropout.
 
-Se implementaron diversos enfoques con el objetivo de mejorar la distinción entre dos grupos de estudiantes: aquellos que completaron el curso y aquellos que mantuvieron su participación, al menos, hasta la quinta unidad incluida en este \emph{dataset}. Las estrategias exploradas incluyeron: (i) el análisis de la incidencia del código repetido en la \emph{clusterización}, (ii) la incorporación de información adicional relevante, (iii) la normalización de los \emph{embeddings}, y (iv) la implementación de una variante del algoritmo \emph{K-means} para el agrupamiento. Sin embargo, ninguna de estas aproximaciones resultó en mejoras significativas respecto a los resultados previamente obtenidos.
+Various approaches were implemented with the aim of improving the distinction between two groups of students: those who completed the course and those who kept participating at least until the fifth unit included in this \emph{dataset}. The strategies explored included: (i) the analysis of the effect of repeated code on the \emph{clustering}, (ii) the incorporation of additional relevant information, (iii) the normalization of the \emph{embeddings}, and (iv) the implementation of a variant of the \emph{K-means} algorithm for the clustering. However, none of these approaches resulted in significant improvements over the results previously obtained.
 
-Finalmente, se adoptó un enfoque alternativo donde cada estudiante fue representado como un único vector. Para abordar los ejercicios no entregados, se exploraron dos estrategias de completado de datos: inicialmente se utilizaron vectores nulos (de ceros) y posteriormente se implementó el \emph{embedding} correspondiente a la función vacía. Ambos enfoques retornaron resultados similares; sin embargo, tanto la reducción de dimensionalidad como la \emph{clusterización} resultante reflejaron principalmente patrones relacionados con la cantidad de entregas realizadas por cada estudiante, en lugar de identificar efectivamente a quienes completarían el curso. Esta observación sugiere que la representación vectorial propuesta capturó más la frecuencia de participación que los indicadores de éxito académico.
+Finally, an alternative approach was adopted in which each student was represented as a single vector. To address exercises that were not submitted, two data-filling strategies were explored: initially, null vectors (of zeros) were used, and subsequently the \emph{embedding} corresponding to the empty function was implemented. Both approaches returned similar results; however, both the dimensionality reduction and the resulting \emph{clustering} mainly reflected patterns related to the number of submissions made by each student, rather than effectively identifying those who would complete the course. This observation suggests that the proposed vector representation captured frequency of participation more than indicators of academic success.
 
-Los resultados obtenidos sugieren que, si bien el análisis del código por sí solo no fue suficiente para predecir con precisión la finalización del curso, permitió identificar patrones de comportamiento tempranos potencialmente indicativos de deserción, particularmente en estudiantes que comparten características de agrupamiento específicas después de la primera evaluación. Este hallazgo podría ser valioso para el desarrollo de estrategias de intervención temprana en futuros cursos.
+The results obtained suggest that, although code analysis alone was not sufficient to accurately predict course completion, it made it possible to identify early behavior patterns potentially indicative of dropout, particularly in students who share specific clustering characteristics after the first assessment. This finding could be valuable for the development of early intervention strategies in future courses.
 
-\chapter{Trabajo futuro }
+\chapter{Future work }
 
-Cerdeiro et al. destacan que durante la pandemia se implementaron diversos canales de comunicación, como Slack, lo cual facilitó que las \emph{consultas estuvieran organizadas de manera que los estudiantes pudieran buscarlas, revisarlas y comentarlas fácilmente, evitando así su repetición} \cite{unsam2020}. Por su parte, en el trabajo ``Embedding navigation patterns for student performance prediction", Loginova et al. desarrollaron un método para predecir el rendimiento académico estudiantil analizando patrones de navegación en plataformas educativas en línea, en lugar de basarse en calificaciones previas \cite{loginova2021embedding}. Su investigación reveló que el análisis de las secuencias de acciones de los estudiantes permitió identificar diferentes estrategias de aprendizaje entre alumnos de alto y bajo rendimiento, información valiosa para implementar sistemas de alerta temprana. Siguiendo esta línea, podríamos explorar la posibilidad de predecir qué estudiantes completarán el curso, considerando no solo el código que producen sino también sus patrones de interacción en la plataforma. Queda pendiente, además, indagar más sobre los comentarios dejados por los alumnos dentro del código. Esta información adicional podría servir de ayuda a la hora de realizar los agrupamientos futuros.
+Cerdeiro et al. highlight that various communication channels, such as Slack, were implemented during the pandemic, which made it easier for \emph{queries to be organized in such a way that students could easily search, review and comment on them, thus avoiding their repetition} \cite{unsam2020}. For their part, in ``Embedding navigation patterns for student performance prediction'', Loginova et al. developed a method for predicting students' academic performance by analyzing navigation patterns on online educational platforms, instead of relying on prior grades \cite{loginova2021embedding}. Their research revealed that analyzing the sequences of students' actions made it possible to identify different learning strategies between high- and low-performing students, which is valuable information for implementing early warning systems. Along these lines, we could explore the possibility of predicting which students will complete the course by considering not only the code they produce but also their interaction patterns on the platform. The comments left by students within the code also remain to be investigated further. This additional information could be helpful in future clustering.
 
-La estructura actual de nuestra base de datos facilitaría la incorporación de variables adicionales, como la cantidad de entregas por alumno. Un análisis más exhaustivo podría examinar la trayectoria individual de cada estudiante, contemplando tanto su progreso entre ejercicios como su evolución dentro de cada entrega.
+The current structure of our database would facilitate the incorporation of additional variables, such as the number of submissions per student. A more exhaustive analysis could examine the individual trajectory of each student, considering both their progress between exercises and their evolution within each submission.
 
-Para investigaciones futuras, además de predecir la finalización del curso, podríamos estimar la presentación a los exámenes parciales. Específicamente, sería valioso analizar si los estudiantes que comparten más de 13 \emph{clusters} llegaron a presentarse a la evaluación, más allá de haber dejado de entregar trabajos después de la primera evaluación. Esta información resultaría particularmente útil para la planificación docente y la gestión de los tiempos de corrección. También podríamos extender nuestro análisis a la segunda instancia de evaluación, enfocándonos especialmente en aquellos alumnos que, si bien no completaron el curso, tampoco lo abandonaron antes del primer parcial - un grupo que representa el 46\% de los estudiantes que no pudieron ser diferenciados en nuestro análisis inicial. Para ello, podríamos ahondar un poco más en la Figura \ref{cluster2} en la cual si bien no se vieron grandes grupos, podríamos comenzar por intentar caracterizar a los estudiantes del pequeño cuadrado de abajo a la derecha. 
-%%%% BIBLIOGRAFIA
+For future research, in addition to predicting course completion, we could estimate attendance at the midterm exams. Specifically, it would be valuable to analyze whether the students who share at least 13 \emph{clusters} actually sat the exam, beyond having stopped submitting work after the first assessment. This information would be particularly useful for teaching planning and for managing grading time. We could also extend our analysis to the second assessment, focusing especially on those students who, although they did not complete the course, did not drop out before the first midterm either --- a group that represents the 46\% of students who could not be differentiated in our initial analysis. To this end, we could look more deeply into Figure \ref{cluster2}: although no large groups were seen in it, we could begin by trying to characterize the students in the small square at the lower right.
+%%%% BIBLIOGRAPHY
 \backmatter
 \bibliographystyle{unsrt}
 \bibliography{tesis}
