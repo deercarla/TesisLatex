@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex tesis"] 1797939026.38533 "tesis.aux" "tesis.bbl" "tesis" 1797939388.29312 0
+["bibtex tesis"] 1797939530.09379 "tesis.aux" "tesis.bbl" "tesis" 1797939538.47935 0
   "./tesis.bib" 1797938338 19231 4a31934a9d23af9c21b442c80352071e ""
   "c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/bibtex/bst/base/unsrt.bst" 1772306133 18030 1376b4b231b50c66211e47e42eda2875 ""
-  "tesis.aux" 1797939388 22955 a1b384637fd16e010b22807408cec4de "pdflatex"
+  "tesis.aux" 1797939538 22915 9b8c5abb09d33066c9cd53455886bd1c "pdflatex"
   (generated)
   "tesis.bbl"
   "tesis.blg"
   (rewritten before read)
-["pdflatex"] 1797939383.25482 "tesis.tex" "tesis.pdf" "tesis" 1797939388.29357 0
+["pdflatex"] 1797939530.14554 "tesis.tex" "tesis.pdf" "tesis" 1797939538.48075 0
   "abs_en.tex" 1797938337 1284 a28ad8b03e7fca4dee0cac06cc9e8c36 ""
   "agradecimientos.tex" 1797938961 245 6810a31a0b0c44c2903f69bee55cb0da ""
   "c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1772306134 1004 54797486969f23fa377b128694d548df ""
@@ -157,12 +157,12 @@
   "imagenes/varianza-explicada.png" 1797936837 89341 6edc10839c448292479a232f886fb05d ""
   "imagenes/zerostodos_los_graficos_en_una_sola_figura_6.png" 1797936837 706870 3a69a5ba75674260526be19ec2f675eb ""
   "logofcen.pdf" 1797936837 39758 5afecc6d4d86778b1197d56ca62b35cb ""
-  "tesis.aux" 1797939388 22955 a1b384637fd16e010b22807408cec4de "pdflatex"
-  "tesis.bbl" 1797939026 7475 a6f2d6b375ca5a6d9c0a0b592d134967 "bibtex tesis"
+  "tesis.aux" 1797939538 22915 9b8c5abb09d33066c9cd53455886bd1c "pdflatex"
+  "tesis.bbl" 1797939530 7339 5d248d99b70e96d188ab398d8242430e "bibtex tesis"
   "tesis.cls" 1797936837 37781 469a5b174f6a5f4de348ff19f86a677d ""
-  "tesis.out" 1797939388 6586 1c634ba49560ee8329ec53a0fee79a2f "pdflatex"
-  "tesis.tex" 1797938961 76377 06be6336496242080630c9587f4e2f05 ""
-  "tesis.toc" 1797939388 3510 4c7a1f5b2add7616c4ba33c06be73227 "pdflatex"
+  "tesis.out" 1797939538 6586 1c634ba49560ee8329ec53a0fee79a2f "pdflatex"
+  "tesis.tex" 1797939499 76329 99a06468e7e0e62a5c298dc2ae74eeba ""
+  "tesis.toc" 1797939538 3510 4c7a1f5b2add7616c4ba33c06be73227 "pdflatex"
   (generated)
   "tesis.aux"
   "tesis.log"

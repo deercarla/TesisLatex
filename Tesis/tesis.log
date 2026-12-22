@@ -639,4 +639,170 @@ Package pdftex.def Info: imagenes/heatmap-2-tirar.png  used on input line 491.
 <imagenes/ari.png, id=483, 2636.34938pt x 2363.07843pt>
 File: imagenes/ari.png Graphic file (type png)
 <use imagenes/ari.png>
-Package pdftex.def Info: imagenes/ari.png  
+Package pdftex.def Info: imagenes/ari.png  used on input line 515.
+(pdftex.def)             Requested size: 298.75264pt x 267.76393pt.
+<imagenes/nmi.png, id=484, 2692.0575pt x 2409.0pt>
+File: imagenes/nmi.png Graphic file (type png)
+<use imagenes/nmi.png>
+Package pdftex.def Info: imagenes/nmi.png  used on input line 521.
+(pdftex.def)             Requested size: 298.75264pt x 267.3066pt.
+ [21] [22 <./imagenes/ari.png> <./imagenes/nmi.png>]
+<imagenes/clusterxcluster.png, id=499, 1323.2637pt x 715.473pt>
+File: imagenes/clusterxcluster.png Graphic file (type png)
+<use imagenes/clusterxcluster.png>
+Package pdftex.def Info: imagenes/clusterxcluster.png  used on input line 540.
+(pdftex.def)             Requested size: 426.79135pt x 230.75739pt.
+ [23 <./imagenes/clusterxcluster.png>]
+<imagenes/cluster.png, id=509, 1934.22626pt x 2073.7475pt>
+File: imagenes/cluster.png Graphic file (type png)
+<use imagenes/cluster.png>
+Package pdftex.def Info: imagenes/cluster.png  used on input line 562.
+(pdftex.def)             Requested size: 213.39568pt x 228.77742pt.
+ [24 <./imagenes/cluster.png>] [25] [26]
+<imagenes/entregas - finalizados.png, id=538, 977.6525pt x 1024.82875pt>
+File: imagenes/entregas - finalizados.png Graphic file (type png)
+<use imagenes/entregas - finalizados.png>
+Package pdftex.def Info: imagenes/entregas - finalizados.png  used on input line 624.
+(pdftex.def)             Requested size: 213.39568pt x 223.68033pt.
+<imagenes/entregas - clique13.png, id=539, 973.6375pt x 1024.82875pt>
+File: imagenes/entregas - clique13.png Graphic file (type png)
+<use imagenes/entregas - clique13.png>
+Package pdftex.def Info: imagenes/entregas - clique13.png  used on input line 631.
+(pdftex.def)             Requested size: 213.39568pt x 224.60295pt.
+<imagenes/entregas - no-clique13.png, id=540, 973.6375pt x 1024.82875pt>
+File: imagenes/entregas - no-clique13.png Graphic file (type png)
+<use imagenes/entregas - no-clique13.png>
+Package pdftex.def Info: imagenes/entregas - no-clique13.png  used on input line 638.
+(pdftex.def)             Requested size: 213.39568pt x 224.60295pt.
+ [27 <./imagenes/entregas - finalizados.png> <./imagenes/entregas - clique13.png>]
+<imagenes/clusters-no-13.png, id=551, 1751.54375pt x 1891.065pt>
+File: imagenes/clusters-no-13.png Graphic file (type png)
+<use imagenes/clusters-no-13.png>
+Package pdftex.def Info: imagenes/clusters-no-13.png  used on input line 649.
+(pdftex.def)             Requested size: 213.39568pt x 230.38065pt.
+ [28 <./imagenes/entregas - no-clique13.png>] [29 <./imagenes/clusters-no-13.png>]
+<imagenes/unique-1.png, id=565, 1216.545pt x 556.0775pt>
+File: imagenes/unique-1.png Graphic file (type png)
+<use imagenes/unique-1.png>
+Package pdftex.def Info: imagenes/unique-1.png  used on input line 669.
+(pdftex.def)             Requested size: 192.0548pt x 87.7863pt.
+
+Underfull \hbox (badness 1776) in paragraph at lines 670--670
+[][]|\OT1/cmr/m/n/10 To-tal amount of re-peated code and
+ []
+
+<imagenes/unique-2.png, id=566, 1216.545pt x 555.07375pt>
+File: imagenes/unique-2.png Graphic file (type png)
+<use imagenes/unique-2.png>
+Package pdftex.def Info: imagenes/unique-2.png  used on input line 674.
+(pdftex.def)             Requested size: 192.0548pt x 87.62784pt.
+<imagenes/codigo-reptido-original.png, id=569, 1027.84pt x 783.92876pt>
+File: imagenes/codigo-reptido-original.png Graphic file (type png)
+<use imagenes/codigo-reptido-original.png>
+Package pdftex.def Info: imagenes/codigo-reptido-original.png  used on input line 688.
+(pdftex.def)             Requested size: 192.0548pt x 146.47192pt.
+<imagenes/codigo-reptido-uniques.png, id=570, 1021.8175pt x 807.015pt>
+File: imagenes/codigo-reptido-uniques.png Graphic file (type png)
+<use imagenes/codigo-reptido-uniques.png>
+Package pdftex.def Info: imagenes/codigo-reptido-uniques.png  used on input line 694.
+(pdftex.def)             Requested size: 192.0548pt x 151.67204pt.
+[30 <./imagenes/unique-1.png> <./imagenes/unique-2.png>]
+<imagenes/porcentaje - original.png, id=581, 940.51375pt x 361.35pt>
+File: imagenes/porcentaje - original.png Graphic file (type png)
+<use imagenes/porcentaje - original.png>
+Package pdftex.def Info: imagenes/porcentaje - original.png  used on input line 709.
+(pdftex.def)             Requested size: 192.0548pt x 73.78499pt.
+<imagenes/porcentaje - unniques.png, id=582, 936.49875pt x 349.305pt>
+File: imagenes/porcentaje - unniques.png Graphic file (type png)
+<use imagenes/porcentaje - unniques.png>
+Package pdftex.def Info: imagenes/porcentaje - unniques.png  used on input line 714.
+(pdftex.def)             Requested size: 192.0548pt x 71.63463pt.
+ [31 <./imagenes/codigo-reptido-original.png> <./imagenes/codigo-reptido-uniques.png> <./imagenes/porcentaje - original.png> <./imagenes/porcentaje - unniques.png>]
+<imagenes/cluster-normalized.png, id=599, 1934.22626pt x 2073.7475pt>
+File: imagenes/cluster-normalized.png Graphic file (type png)
+<use imagenes/cluster-normalized.png>
+Package pdftex.def Info: imagenes/cluster-normalized.png  used on input line 738.
+(pdftex.def)             Requested size: 213.39568pt x 228.77742pt.
+ [32 <./imagenes/cluster-normalized.png>]
+File: imagenes/porcentaje - original.png Graphic file (type png)
+<use imagenes/porcentaje - original.png>
+Package pdftex.def Info: imagenes/porcentaje - original.png  used on input line 754.
+(pdftex.def)             Requested size: 192.0548pt x 73.78499pt.
+<imagenes/porcentaje - fuzzy.png, id=608, 936.49875pt x 349.305pt>
+File: imagenes/porcentaje - fuzzy.png Graphic file (type png)
+<use imagenes/porcentaje - fuzzy.png>
+Package pdftex.def Info: imagenes/porcentaje - fuzzy.png  used on input line 760.
+(pdftex.def)             Requested size: 192.0548pt x 71.63463pt.
+ [33 <./imagenes/porcentaje - fuzzy.png>]
+<imagenes/zerostodos_los_graficos_en_una_sola_figura_6.png, id=617, 1457.6859pt x 992.2671pt>
+File: imagenes/zerostodos_los_graficos_en_una_sola_figura_6.png Graphic file (type png)
+<use imagenes/zerostodos_los_graficos_en_una_sola_figura_6.png>
+Package pdftex.def Info: imagenes/zerostodos_los_graficos_en_una_sola_figura_6.png  used on input line 789.
+(pdftex.def)             Requested size: 426.79135pt x 290.52084pt.
+ [34 <./imagenes/zerostodos_los_graficos_en_una_sola_figura_6.png>] [35]
+<imagenes/fill functiontodos_los_graficos_en_una_sola_figura_6.png, id=636, 1457.6859pt x 992.2671pt>
+File: imagenes/fill functiontodos_los_graficos_en_una_sola_figura_6.png Graphic file (type png)
+<use imagenes/fill functiontodos_los_graficos_en_una_sola_figura_6.png>
+Package pdftex.def Info: imagenes/fill functiontodos_los_graficos_en_una_sola_figura_6.png  used on input line 818.
+(pdftex.def)             Requested size: 426.79135pt x 290.52084pt.
+<imagenes/proporcion - entregas (1).png, id=639, 1253.68375pt x 604.2575pt>
+File: imagenes/proporcion - entregas (1).png Graphic file (type png)
+<use imagenes/proporcion - entregas (1).png>
+Package pdftex.def Info: imagenes/proporcion - entregas (1).png  used on input line 831.
+(pdftex.def)             Requested size: 426.79135pt x 205.70299pt.
+ [36 <./imagenes/fill functiontodos_los_graficos_en_una_sola_figura_6.png>]
+<imagenes/spearman_evolution.png, id=649, 722.7pt x 433.62pt>
+File: imagenes/spearman_evolution.png Graphic file (type png)
+<use imagenes/spearman_evolution.png>
+Package pdftex.def Info: imagenes/spearman_evolution.png  used on input line 845.
+(pdftex.def)             Requested size: 192.0548pt x 115.23296pt.
+<imagenes/spearman_evolution_zeros.png, id=650, 722.7pt x 433.62pt>
+File: imagenes/spearman_evolution_zeros.png Graphic file (type png)
+<use imagenes/spearman_evolution_zeros.png>
+Package pdftex.def Info: imagenes/spearman_evolution_zeros.png  used on input line 852.
+(pdftex.def)             Requested size: 192.0548pt x 115.23296pt.
+ [37 <./imagenes/proporcion - entregas (1).png>] [38 <./imagenes/spearman_evolution.png> <./imagenes/spearman_evolution_zeros.png>]
+Chapter 4.
+[39
+
+] [40]
+Chapter 5.
+[41
+
+] (./tesis.bbl [42
+
+
+]
+Underfull \hbox (badness 2103) in paragraph at lines 80--84
+[]\OT1/cmr/m/n/10.95 Hugging Face.  Roberta model doc-u-men-ta-tion.  [][]$\OT1/cmtt/m/n/10.95 https : / / huggingface . co /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 86--89
+[]\OT1/cmr/m/n/10.95 sklearn.preprocessing.normalize.  [][]$\OT1/cmtt/m/n/10.95 https : / / scikit-[]learn . org / 1 . 5 / modules /
+ []
+
+[43]) [44] (./tesis.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ ***********
+Package rerunfilecheck Info: File `tesis.out' has not changed.
+(rerunfilecheck)             Checksum: 1C634BA49560EE8329EC53A0FEE79A2F;6586.
+ ) 
+Here is how much of TeX's memory you used:
+ 16624 strings out of 469470
+ 268528 string characters out of 5466835
+ 869582 words of memory out of 5000000
+ 44908 multiletter control sequences out of 15000+600000
+ 636910 words of font info for 71 fonts, out of 8000000 for 9000
+ 36 hyphenation exceptions out of 8191
+ 75i,10n,79p,1238b,1339s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmbxti10.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsl10.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb><c:/Users/carla/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
+Output written on tesis.pdf (54 pages, 11518194 bytes).
+PDF statistics:
+ 808 PDF objects out of 1000 (max. 8388607)
+ 649 compressed objects within 7 object streams
+ 178 named destinations out of 1000 (max. 500000)
+ 483 words of extra memory for PDF output out of 10000 (max. 10000000)
+
